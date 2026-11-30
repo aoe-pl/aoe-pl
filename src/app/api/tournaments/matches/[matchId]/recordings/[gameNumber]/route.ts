@@ -2,14 +2,30 @@ import { tournamentGameRepository } from "@/lib/repositories/tournamentGameRepos
 import { createAoe2RecsService } from "@/lib/storage";
 import { sanitizeFileName } from "@/lib/storage/paths";
 import { auth } from "@/server/auth";
+import JSZip from "jszip";
 import { type NextRequest, NextResponse } from "next/server";
 
+/** Build the download name for one recording file of a game. */
+function buildRecordingFileName(
+  playerBaseName: string,
+  gameNumber: number,
+  key: string,
+  fileIndex: number,
+): string {
+  const extension = key.split(".").pop() ?? "aoe2record";
+  const suffix = fileIndex > 0 ? `_${fileIndex + 1}` : "";
+
+  return `${sanitizeFileName(
+    `${playerBaseName}_game_${gameNumber}${suffix}`,
+  )}.${extension}`;
+}
+
 /**
- * Download a single recording file of a game.
+ * Download a game's recording(s).
  *
- * A restored game is stored as several files; the caller picks one with the
- * `file` query parameter (default 0). The file is named
- * "<player1>_<player2>_game_<n>" (with a "_<k>" suffix for the extra files).
+ * A restored game is stored as several files. Pass `file=all` to get every
+ * file as a single zip archive (browsers block scripted multi-file downloads),
+ * or `file=<index>` (default 0) to get one file.
  */
 export async function GET(
   request: NextRequest,
@@ -32,9 +48,11 @@ export async function GET(
       );
     }
 
-    const fileIndex = Number(request.nextUrl.searchParams.get("file") ?? 0);
+    const fileParam = request.nextUrl.searchParams.get("file") ?? "0";
+    const wantsArchive = fileParam === "all";
+    const fileIndex = wantsArchive ? 0 : Number(fileParam);
 
-    if (!Number.isInteger(fileIndex) || fileIndex < 0) {
+    if (!wantsArchive && (!Number.isInteger(fileIndex) || fileIndex < 0)) {
       return NextResponse.json(
         { error: "Invalid file index" },
         { status: 400 },
@@ -53,6 +71,39 @@ export async function GET(
         gameNumber,
       );
 
+    if (keys.length === 0) {
+      return NextResponse.json(
+        { error: "No recording for this game" },
+        { status: 404 },
+      );
+    }
+
+    const s3Service = createAoe2RecsService();
+
+    if (wantsArchive) {
+      const zip = new JSZip();
+
+      for (const [index, key] of keys.entries()) {
+        const fileBuffer = await s3Service.download(key);
+        zip.file(
+          buildRecordingFileName(info.playerBaseName, gameNumber, key, index),
+          fileBuffer,
+        );
+      }
+
+      const zipBuffer = await zip.generateAsync({ type: "nodebuffer" });
+      const zipName = `${sanitizeFileName(
+        `${info.playerBaseName}_game_${gameNumber}`,
+      )}.zip`;
+
+      return new NextResponse(zipBuffer as unknown as BodyInit, {
+        headers: {
+          "Content-Type": "application/zip",
+          "Content-Disposition": `attachment; filename="${zipName}"`,
+        },
+      });
+    }
+
     const key = keys[fileIndex];
 
     if (!key) {
@@ -62,14 +113,13 @@ export async function GET(
       );
     }
 
-    const s3Service = createAoe2RecsService();
     const fileBuffer = await s3Service.download(key);
-
-    const extension = key.split(".").pop() ?? "aoe2record";
-    const suffix = fileIndex > 0 ? `_${fileIndex + 1}` : "";
-    const fileName = `${sanitizeFileName(
-      `${info.playerBaseName}_game_${gameNumber}${suffix}`,
-    )}.${extension}`;
+    const fileName = buildRecordingFileName(
+      info.playerBaseName,
+      gameNumber,
+      key,
+      fileIndex,
+    );
 
     return new NextResponse(fileBuffer as unknown as BodyInit, {
       headers: {

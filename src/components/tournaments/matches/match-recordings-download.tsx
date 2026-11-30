@@ -67,35 +67,31 @@ export function MatchRecordingsDownload({
     setDownloading(gameNumber);
 
     try {
-      // A restored game is stored as several files; download every one of them.
-      for (let fileIndex = 0; fileIndex < fileCount; fileIndex++) {
-        const response = await fetch(
-          `/api/tournaments/matches/${matchId}/recordings/${gameNumber}?file=${fileIndex}`,
-        );
+      // Multi-file games are fetched as a single zip archive.
+      const query = fileCount > 1 ? "file=all" : "file=0";
+      const response = await fetch(
+        `/api/tournaments/matches/${matchId}/recordings/${gameNumber}?${query}`,
+      );
 
-        if (!response.ok) continue;
+      if (!response.ok) return;
 
-        const blob = await response.blob();
-        const fileName =
-          getDownloadFileName(response) ??
-          `game_${gameNumber}_${fileIndex + 1}.aoe2record`;
+      const blob = await response.blob();
+      const fileName =
+        getDownloadFileName(response) ??
+        (fileCount > 1
+          ? `game_${gameNumber}.zip`
+          : `game_${gameNumber}.aoe2record`);
 
-        const url = URL.createObjectURL(blob);
-        const link = document.createElement("a");
-        link.href = url;
-        link.download = fileName;
-        document.body.appendChild(link);
-        link.click();
-        link.remove();
+      const url = URL.createObjectURL(blob);
+      const link = document.createElement("a");
+      link.href = url;
+      link.download = fileName;
+      document.body.appendChild(link);
+      link.click();
+      link.remove();
 
-        // Release the object URL once the download has had time to start.
-        setTimeout(() => URL.revokeObjectURL(url), 1000);
-
-        // Small gap so the browser between downloads.
-        if (fileIndex < fileCount - 1) {
-          await new Promise((resolve) => setTimeout(resolve, 300));
-        }
-      }
+      // Release the object URL once the download has had time to start.
+      setTimeout(() => URL.revokeObjectURL(url), 1000);
     } catch {
       // Swallow errors: a failed download should behave like "nothing to get".
     } finally {
