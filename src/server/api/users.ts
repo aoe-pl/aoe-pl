@@ -11,7 +11,6 @@ import { z } from "zod";
 
 const updateUserSchema = z.object({
   name: z.string().min(1, "Name is required").optional(),
-  email: z.string().email("Invalid email").optional(),
   color: z.string().optional(),
   adminComment: z.string().optional(),
   roleIds: z.array(z.string()).optional(),

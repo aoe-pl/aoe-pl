@@ -1,5 +1,6 @@
 import "@/styles/globals.css";
 
+import { Footer } from "@/components/layout/footer";
 import { Navigation } from "@/components/layout/navigation";
 import { Toaster } from "@/components/ui/sonner";
 import { TooltipProvider } from "@/components/ui/tooltip";
@@ -35,7 +36,7 @@ export default async function RootLayout({
       lang={locale}
       className={`${geist.variable} dark bg-background text-foreground`}
     >
-      <body>
+      <body className="flex min-h-screen flex-col">
         <NextIntlClientProvider messages={messages}>
           <Navigation
             session={session}
@@ -46,6 +47,7 @@ export default async function RootLayout({
           <TRPCReactProvider>
             <TooltipProvider> {children} </TooltipProvider>
           </TRPCReactProvider>
+          <Footer />
           <Toaster theme="dark" />
         </NextIntlClientProvider>
       </body>

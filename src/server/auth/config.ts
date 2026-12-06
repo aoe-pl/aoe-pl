@@ -1,9 +1,30 @@
 import { PrismaAdapter } from "@auth/prisma-adapter";
 import { type DefaultSession, type NextAuthConfig } from "next-auth";
+import type { Adapter } from "next-auth/adapters";
 import DiscordProvider from "next-auth/providers/discord";
 
 import { env } from "@/env";
 import { db } from "@/server/db";
+
+/**
+ * The User model no longer has email columns. Auth.js still passes these fields
+ * for OAuth users, so remove them before Prisma writes to the database.
+ */
+function stripUserEmail<T extends object>(user: T): T {
+  const data = { ...user } as Record<string, unknown>;
+  delete data.email;
+  delete data.emailVerified;
+  return data as T;
+}
+
+const prismaAdapter = PrismaAdapter(db);
+const adapter = {
+  ...prismaAdapter,
+  createUser: (user) => prismaAdapter.createUser!(stripUserEmail(user)),
+  updateUser: (user) => prismaAdapter.updateUser!(stripUserEmail(user)),
+  // Users are identified by their Discord account, not by email.
+  getUserByEmail: async () => null,
+} satisfies Adapter;
 
 /**
  * Module augmentation for `next-auth` types. Allows us to add custom properties to the `session`
@@ -37,6 +58,10 @@ export const authConfig = {
       clientId: env.AUTH_DISCORD_ID,
       clientSecret: env.AUTH_DISCORD_SECRET,
       issuer: "https://discord.com",
+      authorization: {
+        url: "https://discord.com/api/oauth2/authorize",
+        params: { scope: "identify" },
+      },
     }),
     /**
      * ...add more providers here.
@@ -48,7 +73,7 @@ export const authConfig = {
      * @see https://next-auth.js.org/providers/github
      */
   ],
-  adapter: PrismaAdapter(db),
+  adapter,
   pages: {
     signIn: "/signin",
     signOut: "/signout",

@@ -25,7 +25,6 @@ import { api } from "@/trpc/react";
 
 const userFormSchema = z.object({
   name: z.string().min(1, "Name is required").optional(),
-  email: z.string().email("Invalid email").optional(),
   color: z.string().optional(),
   adminComment: z.string().optional(),
   roleIds: z.array(z.string()).optional(),
@@ -62,7 +61,6 @@ export function UserForm({
     resolver: zodResolver(userFormSchema),
     defaultValues: {
       name: initialData?.name ?? "",
-      email: initialData?.email ?? "",
       color: initialData?.color ?? "",
       adminComment: initialData?.adminComment ?? "",
       roleIds: [],
@@ -107,24 +105,6 @@ export function UserForm({
                   <FormControl>
                     <Input
                       placeholder={t("name_placeholder")}
-                      {...field}
-                    />
-                  </FormControl>
-                  <FormMessage />
-                </FormItem>
-              )}
-            />
-
-            <FormField
-              control={form.control}
-              name="email"
-              render={({ field }) => (
-                <FormItem>
-                  <FormLabel>{t("email")}</FormLabel>
-                  <FormControl>
-                    <Input
-                      type="email"
-                      placeholder={t("email_placeholder")}
                       {...field}
                     />
                   </FormControl>

@@ -642,7 +642,6 @@
         },
         "table": {
           "name": "Name",
-          "email": "Email",
           "roles": "Roles",
           "tournaments": "Tournaments",
           "streams": "Streams",
@@ -651,8 +650,6 @@
         "form": {
           "name": "Username",
           "name_placeholder": "Enter username",
-          "email": "Email address",
-          "email_placeholder": "Enter email address",
           "color": "User color",
           "color_placeholder": "#000000",
           "color_help": "Color representing the user in the system",
@@ -1254,6 +1251,129 @@
       "save": "Save",
       "cancel": "Cancel",
       "save_success": "Note saved."
+    }
+  },
+  "footer": {
+    "description": "A community home for Age of Empires II players in Poland.",
+    "disclaimer": "Not affiliated with or endorsed by Microsoft, Xbox Game Studios, Forgotten Empires, or World's Edge. Age of Empires and related marks belong to their respective owners.",
+    "legal": "Legal",
+    "privacy": "Privacy Policy",
+    "terms": "Terms of Use",
+    "contact": "Contact on Discord",
+    "contact_fallback": "Contact the moderators through our Discord community.",
+    "copyright": "© {year} AoE2 Poland"
+  },
+  "legal": {
+    "privacy": {
+      "title": "Privacy Policy",
+      "updated": "Last updated: 6 December 2026",
+      "contact_fallback": "our Discord community",
+      "intro": "This Privacy Policy explains what personal data the AoE2 Poland community website collects, why we collect it, how we use it, and what rights you have.\n\nAoE2 Poland is an independent, non-commercial gaming community project. It is not affiliated with, endorsed by, or officially connected to Microsoft, World's Edge, or the Age of Empires franchise.",
+      "sections": {
+        "controller": {
+          "title": "1. Who is responsible for your data?",
+          "body": "AoE2 Poland is an independent, non-commercial gaming community project maintained by the AoE2 Poland community.\n\nThe website is operated by the AoE2 Poland community. Privacy-related matters are handled by the designated community administrators, who can be contacted through our Discord community.\n\nContact: {contact}"
+        },
+        "data": {
+          "title": "2. What data do we collect?",
+          "body": "When you sign in using Discord, we receive and store information made available through Discord authentication:\n\n• Discord account ID (a unique identifier)\n• Discord username\n• Display name\n\nWe use Discord OAuth2 authentication with the `identify` permission. We do not request access to your Discord email address and do not store email addresses in our database.\n\nYou may also provide additional information when using the website, including:\n\n• Your Age of Empires II player ID and profile information\n• Display name and profile details\n• Stream and other external profile links\n• Tournament registrations and participation information\n• Match results\n• Files uploaded to the website, such as match recordings\n\nOur servers may also process technical information necessary for operating and securing the website, such as IP addresses, browser and device information, and request timestamps in standard server logs."
+        },
+        "purposes": {
+          "title": "3. Why do we use your data?",
+          "body": "We process your data for the following purposes:\n\n• Creating and maintaining user accounts\n• Authenticating users through Discord\n• Managing tournament registrations and participation\n• Recording and displaying tournament matches and results\n• Displaying player profiles and game statistics\n• Maintaining the security and functionality of the website\n\nWe do not sell your personal data or use it for advertising."
+        },
+        "legal_basis": {
+          "title": "4. Legal basis for processing",
+          "body": "We process personal data under the following legal bases provided by Article 6 of the GDPR:\n\n• Performance of a contract (Article 6(1)(b)): Processing necessary to provide website accounts, tournament registration, and related services requested by you.\n• Legitimate interests (Article 6(1)(f)): Maintaining website security, preventing abuse and cheating, moderating the community, and preserving historical tournament records and results.\n\nWhere we rely on legitimate interests, we consider your rights and interests when determining whether the processing is justified."
+        },
+        "public_information": {
+          "title": "5. Public information and tournament results",
+          "body": "Some information on the website is publicly accessible, including player profiles, game statistics, tournament information, match results, and tournament standings.\n\nYou do not need an account to view publicly available tournament information. However, an account is required to participate in tournaments and use certain features, such as submitting match results and accessing tournament-related downloads.\n\nBy participating in tournaments, you acknowledge that relevant player information and tournament results may be displayed publicly."
+        },
+        "third_parties": {
+          "title": "6. Third-party services and APIs",
+          "body": "Our website uses third-party services to provide authentication and game-related information.\n\nDiscord\n\nWe use Discord OAuth2 to authenticate users. Discord provides us with your account ID, username, display name, and profile avatar where available.\n\nWe request only the `identify` permission and do not request your email address.\n\nDiscord processes your information according to its own Privacy Policy.\n\nAoE2Companion and AoEBuddy\n\nWe use APIs provided by AoE2Companion and AoEBuddy to retrieve Age of Empires II player information, statistics, rankings, and match-related data.\n\nWhen retrieving game information, we send the relevant Age of Empires II player IDs to these services. We do not send your Discord account ID or other account information to them.\n\nThe information retrieved is used to display game-related data and player profiles on our website.\n\nThese services operate independently and are subject to their own privacy policies and terms."
+        },
+        "access": {
+          "title": "7. Who can access your data?",
+          "body": "Your data may be accessed by:\n\n• Website administrators and moderators, where necessary to operate the website, manage tournaments, or handle reports.\n• Our hosting, database, and file storage providers, where necessary to operate the website.\n• Discord, for user authentication.\n• AoE2Companion and AoEBuddy, when retrieving game-related information using player IDs.\n\nWe do not provide personal data to third parties for advertising or commercial purposes.\n\nSome service providers may process data outside the European Economic Area (EEA). Where applicable, international transfers are subject to appropriate safeguards under GDPR."
+        },
+        "cookies": {
+          "title": "8. Cookies",
+          "body": "We use only cookies necessary for the basic operation of the website.\n\nThese include:\n\n• A session cookie, which keeps you signed in.\n• A locale cookie, which remembers your language preference for up to one year.\n\nWe do not use advertising cookies, analytics cookies, or social media tracking cookies."
+        },
+        "retention": {
+          "title": "9. How long do we keep your data?",
+          "body": "We retain account and profile information for as long as your account remains active.\n\nIf you request account deletion, we remove or anonymise personal information associated with your account, unless retention is necessary for legitimate purposes such as security, resolving disputes, or preserving tournament records.\n\nHistorical tournament results may be retained to maintain the accuracy and integrity of tournament standings.\n\nTechnical server logs are retained only for as long as necessary for security, troubleshooting, and abuse prevention."
+        },
+        "rights": {
+          "title": "10. Your rights",
+          "body": "Under the GDPR, you have the right to:\n\n• Request access to your personal data.\n• Request correction of inaccurate information.\n• Request deletion of your personal data.\n• Request restriction of processing.\n• Object to processing based on legitimate interests.\n• Request a portable copy of your data, where applicable.\n• Withdraw consent, where processing is based on consent.\n\nYou can exercise these rights by contacting us using the contact details provided above.\n\nYou also have the right to lodge a complaint with the Polish Data Protection Authority (UODO):\n\nUrząd Ochrony Danych Osobowych\nul. Stawki 2\n00-193 Warsaw\nPoland\n\nWebsite: https://uodo.gov.pl/"
+        },
+        "deletion": {
+          "title": "11. Account deletion",
+          "body": "The website currently does not offer an automatic account deletion feature.\n\nTo request deletion of your account, contact the moderators through our Discord server.\n\nWe will remove or anonymise personal data associated with your account, subject to any legitimate retention requirements.\n\nCertain historical tournament results may remain available where necessary to preserve tournament history and standings."
+        },
+        "changes": {
+          "title": "12. Changes to this Privacy Policy",
+          "body": "We may update this Privacy Policy when the website's functionality, data processing practices, or applicable laws change.\n\nThe date at the top of this page indicates when the policy was last updated.\n\nSignificant changes may be announced on the website or through our Discord community."
+        },
+        "contact": {
+          "title": "13. Contact",
+          "body": "For questions about this Privacy Policy, your personal data, or requests concerning your GDPR rights, contact the AoE2 Poland moderators.\n\nContact: {contact}"
+        }
+      }
+    },
+    "terms": {
+      "title": "Terms of Use",
+      "updated": "Last updated: 6 December 2026",
+      "intro": "These terms apply when you use the AoE2 Poland website or sign in with Discord. By using the site, you agree to them. If you do not agree, please do not use the site.",
+      "sections": {
+        "unofficial": {
+          "title": "Community website",
+          "body": "AoE2 Poland is a non-commercial community website for Age of Empires II players in Poland, maintained by the AoE2 Poland community. It is not affiliated with, endorsed by, or sponsored by Microsoft, Xbox Game Studios, Forgotten Empires, or World's Edge. Age of Empires and related names and logos belong to their respective owners."
+        },
+        "accounts": {
+          "title": "Accounts",
+          "body": "You sign in through Discord. You are responsible for activity on your account and for keeping your Discord account secure. Provide accurate information, use one account per person, and do not share or transfer your account. We may suspend or remove accounts that break these terms or harm the community."
+        },
+        "use": {
+          "title": "Acceptable use",
+          "body": "Do not use the site to break the law, harass or threaten others, post hateful or explicit content, cheat or exploit tournaments, impersonate other people, spam, scrape data at scale, upload malware, or interfere with the site's operation. Do not upload content you do not have the right to share."
+        },
+        "content": {
+          "title": "Your content",
+          "body": "You keep ownership of content you upload, such as profile details. By uploading it, you give us a non-exclusive, free licence to store, display, and moderate it as needed to run the site and tournaments. You confirm that you have the rights to share it. We may remove content that violates these terms or community rules."
+        },
+        "tournaments": {
+          "title": "Tournaments",
+          "body": "Tournament organisers may set eligibility rules, schedules, formats, and deadlines. Organiser decisions about results, seeding, and disqualifications are final. Cheating, no-shows, or rule violations may lead to removal from a tournament. Any prizes are provided by the organisers or sponsors and are not guaranteed by the website."
+        },
+        "third_party": {
+          "title": "Third-party services",
+          "body": "The site relies on services such as Discord, Twitch, AoE2Companion, and hosting providers. Your use of those services is governed by their own terms and privacy policies. We are not responsible for their content or availability."
+        },
+        "availability": {
+          "title": "Availability and changes",
+          "body": "The site is provided as-is and may be changed, interrupted, or discontinued at any time. We do not guarantee that it will always be available or error-free. We may update these terms; continued use after an update means you accept the new version."
+        },
+        "liability": {
+          "title": "Liability",
+          "body": "To the extent permitted by law, the AoE2 Poland community is not liable for indirect or consequential losses, loss of data, tournament disputes, or problems caused by third-party services. Nothing in these terms limits rights that cannot be excluded by law, including mandatory consumer rights."
+        },
+        "termination": {
+          "title": "Ending access",
+          "body": "You may stop using the site at any time and ask us to delete your account. We may suspend or end access if you break these terms, if needed to protect the community, or if the site is discontinued."
+        },
+        "law": {
+          "title": "Governing law",
+          "body": "These terms are governed by Polish law. This does not remove any mandatory protections you have under the law of your country of residence."
+        },
+        "contact": {
+          "title": "Contact",
+          "body": "Questions about these terms? Contact the AoE2 Poland moderators through our Discord community."
+        }
+      }
     }
   }
 }
