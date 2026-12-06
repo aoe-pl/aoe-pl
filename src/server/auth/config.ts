@@ -22,7 +22,6 @@ const adapter = {
   ...prismaAdapter,
   createUser: (user) => prismaAdapter.createUser!(stripUserEmail(user)),
   updateUser: (user) => prismaAdapter.updateUser!(stripUserEmail(user)),
-  // Users are identified by their Discord account, not by email.
   getUserByEmail: async () => null,
 } satisfies Adapter;
 
