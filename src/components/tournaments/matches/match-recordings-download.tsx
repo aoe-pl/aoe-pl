@@ -7,9 +7,11 @@ import {
   DropdownMenuItem,
   DropdownMenuTrigger,
 } from "@/components/ui/dropdown-menu";
+import { ErrorToast } from "@/components/ui/error-toast-content";
 import { Download } from "lucide-react";
 import { useTranslations } from "next-intl";
 import { useState } from "react";
+import { toast } from "sonner";
 import { useMatchSpoiler } from "./match-spoiler-context";
 
 export interface GameRecordingInfo {
@@ -73,7 +75,24 @@ export function MatchRecordingsDownload({
           `/api/tournaments/matches/${matchId}/recordings/${gameNumber}?file=${fileIndex}`,
         );
 
-        if (!response.ok) continue;
+        if (!response.ok) {
+          if (response.status === 401) {
+            toast.error(t("download_login_required"));
+            return;
+          }
+
+          const payload: unknown = await response.json().catch(() => null);
+          const message =
+            payload &&
+            typeof payload === "object" &&
+            "error" in payload &&
+            typeof payload.error === "string"
+              ? payload.error
+              : t("download_failed");
+
+          toast.error(<ErrorToast message={message} />);
+          return;
+        }
 
         const blob = await response.blob();
         const fileName =
@@ -96,8 +115,14 @@ export function MatchRecordingsDownload({
           await new Promise((resolve) => setTimeout(resolve, 300));
         }
       }
-    } catch {
-      // Swallow errors: a failed download should behave like "nothing to get".
+    } catch (error) {
+      toast.error(
+        <ErrorToast
+          message={
+            error instanceof Error ? error.message : t("download_failed")
+          }
+        />,
+      );
     } finally {
       setDownloading(null);
     }

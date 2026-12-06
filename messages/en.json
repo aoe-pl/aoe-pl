@@ -1112,6 +1112,8 @@
         "upload_button": "Upload recs",
         "download_button": "Download recs",
         "download_game": "Game {number}",
+        "download_login_required": "Sign in to download recordings.",
+        "download_failed": "Failed to download recording.",
         "clear_button": "Clear recs",
         "clearing": "Clearing",
         "clear_confirm_title": "Clear recordings?",

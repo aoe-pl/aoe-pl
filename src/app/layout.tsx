@@ -1,6 +1,7 @@
 import "@/styles/globals.css";
 
 import { Navigation } from "@/components/layout/navigation";
+import { Toaster } from "@/components/ui/sonner";
 import { TooltipProvider } from "@/components/ui/tooltip";
 import { getTournamentNavGroups } from "@/lib/helpers/tournament-nav";
 import { getIsAdmin, getSession } from "@/lib/session";
@@ -45,6 +46,7 @@ export default async function RootLayout({
           <TRPCReactProvider>
             <TooltipProvider> {children} </TooltipProvider>
           </TRPCReactProvider>
+          <Toaster theme="dark" />
         </NextIntlClientProvider>
       </body>
     </html>
