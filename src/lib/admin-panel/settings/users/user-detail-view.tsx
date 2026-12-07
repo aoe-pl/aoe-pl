@@ -11,7 +11,7 @@ import {
   TableRow,
 } from "@/components/ui/table";
 import { ScrollArea } from "@/components/ui/scroll-area";
-import { User, Mail, Trophy, Video, ExternalLink } from "lucide-react";
+import { User, Trophy, Video, ExternalLink } from "lucide-react";
 import type {
   User as UserType,
   UserRole,
@@ -60,10 +60,6 @@ export function UserDetailView({ user }: UserDetailViewProps) {
               </div>
               <div>
                 <CardTitle>{user.name ?? "No Name"}</CardTitle>
-                <div className="text-muted-foreground flex items-center gap-2 text-sm">
-                  <Mail className="h-3 w-3" />
-                  {user.email ?? "No Email"}
-                </div>
               </div>
             </div>
           </CardHeader>

@@ -407,9 +407,7 @@ export function UsersList() {
           <DrawerHeader>
             <DrawerTitle>{t("user_details")}</DrawerTitle>
             <DrawerDescription>
-              {userDetails?.name ??
-                userDetails?.email ??
-                t("user_details_description")}
+              {userDetails?.name ?? t("user_details_description")}
             </DrawerDescription>
           </DrawerHeader>
           {userDetails && <UserDetailView user={userDetails} />}

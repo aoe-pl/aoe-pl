@@ -125,14 +125,14 @@ export function AddParticipantDialog({
               </PopoverTrigger>
               <PopoverContent className="w-[--radix-popover-trigger-width] p-0">
                 <Command>
-                  <CommandInput placeholder="Search by name or email..." />
+                  <CommandInput placeholder="Search by name..." />
                   <CommandList>
                     <CommandEmpty>No users found.</CommandEmpty>
                     <CommandGroup>
                       {users?.map((user) => (
                         <CommandItem
                           key={user.id}
-                          value={`${user.name ?? ""} ${user.email ?? ""} ${user.playerNumber}`}
+                          value={`${user.name ?? ""} ${user.playerNumber}`}
                           onSelect={() => {
                             setSelectedUserId(user.id);
                             setUserPopoverOpen(false);
@@ -150,11 +150,6 @@ export function AddParticipantDialog({
                             <span>
                               {user.name ?? "Unnamed"} (#{user.playerNumber})
                             </span>
-                            {user.email && (
-                              <span className="text-muted-foreground text-xs">
-                                {user.email}
-                              </span>
-                            )}
                           </div>
                         </CommandItem>
                       ))}

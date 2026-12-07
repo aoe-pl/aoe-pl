@@ -1,5 +1,4 @@
 import { Sidebar } from "@/lib/admin-panel/components/sidebar";
-import { Toaster } from "sonner";
 
 import { api } from "@/trpc/server";
 import { redirect } from "next/navigation";
@@ -21,7 +20,6 @@ export default async function AdminLayout({
         <Sidebar />
       </div>
       <main className="flex-1">{children}</main>
-      <Toaster />
     </div>
   );
 }

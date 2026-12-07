@@ -642,7 +642,6 @@
         },
         "table": {
           "name": "Nazwa",
-          "email": "Email",
           "roles": "Role",
           "tournaments": "Turnieje",
           "streams": "Streamy",
@@ -651,8 +650,6 @@
         "form": {
           "name": "Nazwa użytkownika",
           "name_placeholder": "Wprowadź nazwę użytkownika",
-          "email": "Adres email",
-          "email_placeholder": "Wprowadź adres email",
           "color": "Kolor użytkownika",
           "color_placeholder": "#000000",
           "color_help": "Kolor reprezentujący użytkownika w systemie",
@@ -1113,6 +1110,8 @@
         "upload_button": "Wrzuć nagrania",
         "download_button": "Pobierz nagrania",
         "download_game": "Gra {number}",
+        "download_login_required": "Zaloguj się, aby pobrać nagrania.",
+        "download_failed": "Nie udało się pobrać nagrania.",
         "clear_button": "Wyczyść nagrania",
         "clearing": "Czyszczenie",
         "clear_confirm_title": "Wyczyścić nagrania?",
@@ -1253,6 +1252,129 @@
       "save": "Zapisz",
       "cancel": "Anuluj",
       "save_success": "Notatka została zapisana."
+    }
+  },
+  "footer": {
+    "description": "Dom społeczności graczy Age of Empires II w Polsce.",
+    "disclaimer": "Strona społeczności graczy Age of Empires II w Polsce. Nie jest powiązana ani wspierana przez Microsoft, Xbox Game Studios, Forgotten Empires ani World's Edge. Age of Empires i powiązane znaki należą do ich właścicieli.",
+    "legal": "Informacje prawne",
+    "privacy": "Polityka prywatności",
+    "terms": "Regulamin",
+    "contact": "Kontakt na Discordzie",
+    "contact_fallback": "Skontaktuj się z moderatorami przez naszą społeczność Discord.",
+    "copyright": "© {year} AoE2 Polska"
+  },
+  "legal": {
+    "privacy": {
+      "title": "Polityka prywatności",
+      "updated": "Ostatnia aktualizacja: 6 grudnia 2026",
+      "contact_fallback": "nasza społeczność Discord",
+      "intro": "Niniejsza Polityka prywatności wyjaśnia, jakie dane osobowe zbiera strona społeczności AoE2 Polska, w jakim celu je zbieramy, jak je wykorzystujemy oraz jakie masz prawa.\n\nAoE2 Polska to niezależny, niekomercyjny projekt społeczności graczy. Nie jest powiązany z Microsoft, World's Edge ani franczyzą Age of Empires, nie jest przez nie wspierany ani oficjalnie z nimi związany.",
+      "sections": {
+        "controller": {
+          "title": "1. Kto odpowiada za Twoje dane?",
+          "body": "Stroną zarządza społeczność AoE2 Polska. Sprawami prywatności zajmują się wyznaczeni administratorzy społeczności, z którymi można skontaktować się przez naszą społeczność Discord.\n\nKontakt: {contact}"
+        },
+        "data": {
+          "title": "2. Jakie dane zbieramy?",
+          "body": "Gdy logujesz się przez Discord, otrzymujemy i przechowujemy informacje udostępniane przez uwierzytelnianie Discord:\n\n• Identyfikator konta Discord (unikalny identyfikator)\n• Nazwę użytkownika Discord\n• Nazwę wyświetlaną\n\nMożesz także podać dodatkowe informacje podczas korzystania ze strony, w tym:\n\n• Swój identyfikator gracza Age of Empires II i informacje o profilu\n• Nazwę wyświetlaną i dane profilu\n• Linki do streamów i innych profili zewnętrznych\n• Zgłoszenia do turniejów i informacje o udziale\n• Wyniki meczów\n• Pliki przesłane na stronę, takie jak nagrania meczów\n\nNasze serwery mogą również przetwarzać informacje techniczne niezbędne do obsługi i zabezpieczenia strony, takie jak adresy IP, informacje o przeglądarce i urządzeniu oraz znaczniki czasu żądań w standardowych logach serwera."
+        },
+        "purposes": {
+          "title": "3. Po co używamy Twoich danych?",
+          "body": "Przetwarzamy Twoje dane w następujących celach:\n\n• Tworzenie i utrzymywanie kont użytkowników\n• Uwierzytelnianie użytkowników przez Discord\n• Zarządzanie zgłoszeniami do turniejów i udziałem w nich\n• Rejestrowanie i wyświetlanie meczów oraz wyników turniejów\n• Wyświetlanie profili graczy i statystyk gry\n• Zapewnianie dostępu do funkcji turniejowych i plików do pobrania\n• Utrzymywanie bezpieczeństwa i funkcjonalności strony\n\nNie sprzedajemy Twoich danych osobowych ani nie wykorzystujemy ich do reklam."
+        },
+        "legal_basis": {
+          "title": "4. Podstawa prawna przetwarzania",
+          "body": "Przetwarzamy dane osobowe na następujących podstawach prawnych określonych w art. 6 RODO:\n\n• Wykonanie umowy (art. 6 ust. 1 lit. b): Przetwarzanie niezbędne do świadczenia usług konta, rejestracji w turniejach i powiązanych usług, o które prosisz.\n• Uzasadnione interesy (art. 6 ust. 1 lit. f): Utrzymywanie bezpieczeństwa strony, zapobieganie nadużyciom i oszustwom, moderowanie społeczności oraz zachowywanie historycznych zapisów i wyników turniejów.\n\nW przypadkach, gdy opieramy się na uzasadnionych interesach, uwzględniamy Twoje prawa i interesy przy ocenie, czy przetwarzanie jest uzasadnione."
+        },
+        "public_information": {
+          "title": "5. Informacje publiczne i wyniki turniejów",
+          "body": "Niektóre informacje na stronie są publicznie dostępne, w tym profile graczy, statystyki gry, informacje o turniejach, wyniki meczów i klasyfikacje turniejowe.\n\nNie potrzebujesz konta, aby przeglądać publicznie dostępne informacje o turniejach. Konto jest jednak wymagane, aby brać udział w turniejach i korzystać z niektórych funkcji, takich jak przesyłanie wyników meczów i dostęp do plików turniejowych do pobrania.\n\nBiorąc udział w turniejach, przyjmujesz do wiadomości, że odpowiednie informacje o graczu i wyniki turniejów mogą być wyświetlane publicznie."
+        },
+        "third_parties": {
+          "title": "6. Usługi i API zewnętrzne",
+          "body": "Nasza strona korzysta z usług zewnętrznych w celu zapewnienia uwierzytelniania i informacji związanych z grą.\n\nDiscord\n\nUżywamy Discord OAuth2 do uwierzytelniania użytkowników. Discord udostępnia nam identyfikator konta, nazwę użytkownika, nazwę wyświetlaną i awatar profilu, jeśli jest dostępny.\n\nDiscord przetwarza Twoje informacje zgodnie z własną Polityką prywatności.\n\nAoE2Companion i AoEBuddy\n\nKorzystamy z API udostępnianych przez AoE2Companion i AoEBuddy, aby pobierać informacje o graczach Age of Empires II, statystyki, rankingi i dane związane z meczami.\n\nPodczas pobierania informacji o grze wysyłamy odpowiednie identyfikatory graczy Age of Empires II do tych usług. Nie wysyłamy im Twojego identyfikatora konta Discord ani innych informacji o koncie.\n\nPobrane informacje są wykorzystywane do wyświetlania danych związanych z grą i profili graczy na naszej stronie.\n\nUsługi te działają niezależnie i podlegają własnym politykom prywatności oraz regulaminom."
+        },
+        "access": {
+          "title": "7. Kto może uzyskać dostęp do Twoich danych?",
+          "body": "Do Twoich danych mogą mieć dostęp:\n\n• Administratorzy i moderatorzy strony, gdy jest to konieczne do obsługi strony, zarządzania turniejami lub rozpatrywania zgłoszeń.\n• Nasi dostawcy hostingu, bazy danych i przechowywania plików, gdy jest to konieczne do obsługi strony.\n• Discord, w celu uwierzytelniania użytkowników.\n• AoE2Companion i AoEBuddy, podczas pobierania informacji związanych z grą na podstawie identyfikatorów graczy.\n\nNie przekazujemy danych osobowych stronom trzecim w celach reklamowych ani komercyjnych.\n\nNiektórzy dostawcy usług mogą przetwarzać dane poza Europejskim Obszarem Gospodarczym (EOG). W stosownych przypadkach transfery międzynarodowe podlegają odpowiednim zabezpieczeniom wymaganym przez RODO."
+        },
+        "cookies": {
+          "title": "8. Pliki cookie",
+          "body": "Używamy wyłącznie plików cookie niezbędnych do podstawowego działania strony.\n\nObejmują one:\n\n• Plik cookie sesji, który utrzymuje zalogowanie.\n• Plik cookie języka, który zapamiętuje preferowany język na okres do jednego roku.\n\nNie używamy plików cookie reklamowych, analitycznych ani śledzących media społecznościowe."
+        },
+        "retention": {
+          "title": "9. Jak długo przechowujemy Twoje dane?",
+          "body": "Dane konta i profilu przechowujemy tak długo, jak długo Twoje konto pozostaje aktywne.\n\nJeśli poprosisz o usunięcie konta, usuwamy lub anonimizujemy dane osobowe powiązane z Twoim kontem, chyba że ich zachowanie jest konieczne do uzasadnionych celów, takich jak bezpieczeństwo, rozwiązywanie sporów lub zachowanie zapisów turniejowych.\n\nHistoryczne wyniki turniejów mogą być zachowywane w celu utrzymania dokładności i integralności klasyfikacji turniejowych.\n\nTechniczne logi serwera są przechowywane tylko tak długo, jak jest to konieczne do zapewnienia bezpieczeństwa, rozwiązywania problemów i zapobiegania nadużyciom."
+        },
+        "rights": {
+          "title": "10. Twoje prawa",
+          "body": "Na podstawie RODO masz prawo do:\n\n• Dostępu do swoich danych osobowych.\n• Sprostowania nieprawidłowych informacji.\n• Usunięcia swoich danych osobowych.\n• Ograniczenia przetwarzania.\n• Wniesienia sprzeciwu wobec przetwarzania opartego na uzasadnionych interesach.\n• Otrzymania przenośnej kopii swoich danych, jeśli ma to zastosowanie.\n• Wycofania zgody, jeśli przetwarzanie opiera się na zgodzie.\n\nMożesz skorzystać z tych praw, kontaktując się z nami za pomocą danych kontaktowych podanych powyżej.\n\nMasz również prawo złożyć skargę do polskiego organu ochrony danych osobowych (UODO):\n\nUrząd Ochrony Danych Osobowych\nul. Stawki 2\n00-193 Warszawa\nPolska\n\nStrona internetowa: https://uodo.gov.pl/"
+        },
+        "deletion": {
+          "title": "11. Usunięcie konta",
+          "body": "Strona obecnie nie oferuje automatycznej funkcji usunięcia konta.\n\nAby poprosić o usunięcie konta, skontaktuj się z moderatorami przez naszą społeczność Discord lub użyj danych kontaktowych dotyczących prywatności podanych powyżej.\n\nUsuniemy lub zanonimizujemy dane osobowe powiązane z Twoim kontem, z zastrzeżeniem uzasadnionych wymogów ich zachowania.\n\nNiektóre historyczne wyniki turniejów mogą pozostać dostępne, jeśli jest to konieczne do zachowania historii i klasyfikacji turniejów."
+        },
+        "changes": {
+          "title": "12. Zmiany Polityki prywatności",
+          "body": "Możemy aktualizować niniejszą Politykę prywatności, gdy zmieni się funkcjonalność strony, praktyki przetwarzania danych lub obowiązujące przepisy.\n\nData na górze tej strony wskazuje, kiedy polityka została ostatnio zaktualizowana.\n\nO istotnych zmianach możemy poinformować na stronie lub przez naszą społeczność Discord."
+        },
+        "contact": {
+          "title": "13. Kontakt",
+          "body": "W sprawach pytań dotyczących niniejszej Polityki prywatności, Twoich danych osobowych lub wniosków dotyczących praw wynikających z RODO skontaktuj się z moderatorami AoE2 Polska.\n\nKontakt: {contact}"
+        }
+      }
+    },
+    "terms": {
+      "title": "Regulamin",
+      "updated": "Ostatnia aktualizacja: 6 grudnia 2026",
+      "intro": "Niniejszy regulamin obowiązuje podczas korzystania ze strony AoE2 Polska i logowania się przez Discord. Korzystając ze strony, akceptujesz regulamin. Jeśli się nie zgadzasz, nie korzystaj ze strony.",
+      "sections": {
+        "unofficial": {
+          "title": "Strona społeczności",
+          "body": "AoE2 Polska to niekomercyjna strona społeczności graczy Age of Empires II w Polsce, prowadzona przez społeczność AoE2 Polska. Nie jest powiązana z Microsoft, Xbox Game Studios, Forgotten Empires ani World's Edge, nie jest przez nie wspierana ani sponsorowana. Age of Empires oraz powiązane nazwy i logotypy należą do ich właścicieli."
+        },
+        "accounts": {
+          "title": "Konta",
+          "body": "Logujesz się przez Discord. Odpowiadasz za aktywność na swoim koncie i za bezpieczeństwo konta Discord. Podawaj prawdziwe informacje, używaj jednego konta na osobę i nie udostępniaj ani nie przenoś konta. Możemy zawiesić lub usunąć konta, które łamią regulamin lub szkodzą społeczności."
+        },
+        "use": {
+          "title": "Dozwolone korzystanie",
+          "body": "Nie korzystaj ze strony, aby łamać prawo, nękać lub grozić innym, publikować nienawistnych lub obscenicznych treści, oszukiwać w turniejach, podszywać się pod inne osoby, spamować, masowo pobierać dane, przesyłać złośliwe oprogramowanie lub zakłócać działanie strony. Nie przesyłaj treści, do których nie masz praw."
+        },
+        "content": {
+          "title": "Twoje treści",
+          "body": "Zachowujesz własność treści, które przesyłasz, takich jak dane profilu. Przesyłając je, udzielasz nam nieodpłatnej, niewyłącznej licencji na przechowywanie, wyświetlanie i moderowanie ich w zakresie potrzebnym do prowadzenia strony i turniejów. Potwierdzasz, że masz prawa do ich udostępniania. Możemy usuwać treści naruszające regulamin lub zasady społeczności."
+        },
+        "tournaments": {
+          "title": "Turnieje",
+          "body": "Organizatorzy turniejów mogą ustalać zasady uczestnictwa, harmonogramy, formaty i terminy. Decyzje organizatorów dotyczące wyników, rozstawienia i dyskwalifikacji są ostateczne. Oszukiwanie, niestawienie się lub łamanie zasad może skutkować usunięciem z turnieju. Ewentualne nagrody zapewniają organizatorzy lub sponsorzy, a strona ich nie gwarantuje."
+        },
+        "third_party": {
+          "title": "Usługi zewnętrzne",
+          "body": "Strona korzysta z usług takich jak Discord, Twitch, AoE2Companion i dostawcy hostingu. Korzystanie z tych usług podlega ich własnym regulaminom i politykom prywatności. Nie odpowiadamy za ich treść ani dostępność."
+        },
+        "availability": {
+          "title": "Dostępność i zmiany",
+          "body": "Strona jest udostępniana w stanie, w jakim się znajduje, i może zostać zmieniona, przerwana lub wyłączona w dowolnym momencie. Nie gwarantujemy, że będzie zawsze dostępna i wolna od błędów. Możemy aktualizować regulamin; dalsze korzystanie po aktualizacji oznacza akceptację nowej wersji."
+        },
+        "liability": {
+          "title": "Odpowiedzialność",
+          "body": "W zakresie dozwolonym przez prawo społeczność AoE2 Polska nie odpowiada za szkody pośrednie lub wtórne, utratę danych, spory turniejowe ani problemy spowodowane przez usługi zewnętrzne. Żadne postanowienie regulaminu nie ogranicza praw, których nie można wyłączyć, w tym obowiązkowych praw konsumenta."
+        },
+        "termination": {
+          "title": "Zakończenie dostępu",
+          "body": "Możesz w każdej chwili przestać korzystać ze strony i poprosić o usunięcie konta. Możemy zawiesić lub zakończyć dostęp, jeśli złamiesz regulamin, jeśli będzie to potrzebne do ochrony społeczności lub jeśli strona zostanie wyłączona."
+        },
+        "law": {
+          "title": "Prawo właściwe",
+          "body": "Regulamin podlega prawu polskiemu. Nie wyłącza to obowiązkowych ochron, jakie przysługują Ci na podstawie prawa kraju Twojego zamieszkania."
+        },
+        "contact": {
+          "title": "Kontakt",
+          "body": "Masz pytania do regulaminu? Skontaktuj się z moderatorami AoE2 Polska przez naszą społeczność Discord."
+        }
+      }
     }
   }
 }

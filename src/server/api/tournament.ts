@@ -868,6 +868,23 @@ export const tournamentRouter = createTRPCRouter({
         );
         return match?.Game ?? [];
       }),
+    /**
+     * Minimal draft state for a match. Used by the drafts panel to poll for
+     * changes so both players see a newly generated draft without refreshing.
+     */
+    getDrafts: publicProcedure
+      .input(z.object({ matchId: z.string() }))
+      .query(async ({ input }) => {
+        const match = await db.tournamentMatch.findUnique({
+          where: { id: input.matchId },
+          select: { civDraftKey: true, mapDraftKey: true },
+        });
+
+        return {
+          civDraftKey: match?.civDraftKey ?? "",
+          mapDraftKey: match?.mapDraftKey ?? "",
+        };
+      }),
     create: adminProcedure
       .input(
         z.object({

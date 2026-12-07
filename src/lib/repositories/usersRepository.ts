@@ -49,8 +49,6 @@ export const usersRepository = {
         id: true,
         playerNumber: true,
         name: true,
-        email: true,
-        emailVerified: true,
         image: true,
         color: true,
         adminComment: true,
@@ -103,7 +101,6 @@ export const usersRepository = {
       select: {
         id: true,
         name: true,
-        email: true,
       },
     });
   },
@@ -299,7 +296,6 @@ export const usersRepository = {
     id: string,
     data: {
       name?: string;
-      email?: string;
       color?: string;
       adminComment?: string;
       roleIds?: string[];
@@ -314,7 +310,6 @@ export const usersRepository = {
           where: { id },
           data: {
             name: data.name,
-            email: data.email,
             color: data.color,
             adminComment: data.adminComment,
           },
