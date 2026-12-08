@@ -36,7 +36,7 @@ export default async function RootLayout({
       lang={locale}
       className={`${geist.variable} dark bg-background text-foreground`}
     >
-      <body className="flex min-h-screen flex-col">
+      <body>
         <NextIntlClientProvider messages={messages}>
           <Navigation
             session={session}
@@ -44,10 +44,14 @@ export default async function RootLayout({
             tournamentGroups={tournamentGroups}
           />
 
-          <TRPCReactProvider>
-            <TooltipProvider> {children} </TooltipProvider>
-          </TRPCReactProvider>
-          <Footer />
+          <div className="flex min-h-screen flex-col">
+            <div className="flex-1">
+              <TRPCReactProvider>
+                <TooltipProvider> {children} </TooltipProvider>
+              </TRPCReactProvider>
+            </div>
+            <Footer />
+          </div>
           <Toaster theme="dark" />
         </NextIntlClientProvider>
       </body>
