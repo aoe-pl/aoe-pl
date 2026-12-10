@@ -32,7 +32,6 @@ interface CalendarFiltersProps {
   selectedPlayers: Set<string>;
   selectedStatuses: Set<CalendarMatchStatus>;
   selectedAdminMarkers: Set<AdminStreamStatus>;
-  showAdminMarkers?: boolean;
   onGroupToggle: (id: string) => void;
   onPlayerToggle: (id: string) => void;
   onStatusToggle: (status: CalendarMatchStatus) => void;
@@ -149,7 +148,6 @@ export function CalendarFilters({
   selectedPlayers,
   selectedStatuses,
   selectedAdminMarkers,
-  showAdminMarkers = false,
   onGroupToggle,
   onPlayerToggle,
   onStatusToggle,
@@ -346,20 +344,18 @@ export function CalendarFilters({
                 {statusOptions}
               </MobileSection>
 
-              {showAdminMarkers && (
-                <MobileSection
-                  title={t("admin_marker")}
-                  count={selectedAdminMarkers.size}
-                  open={mobileSection === "admin"}
-                  onToggle={() =>
-                    setMobileSection((current) =>
-                      current === "admin" ? null : "admin",
-                    )
-                  }
-                >
-                  {adminMarkerOptions}
-                </MobileSection>
-              )}
+              <MobileSection
+                title={t("admin_marker")}
+                count={selectedAdminMarkers.size}
+                open={mobileSection === "admin"}
+                onToggle={() =>
+                  setMobileSection((current) =>
+                    current === "admin" ? null : "admin",
+                  )
+                }
+              >
+                {adminMarkerOptions}
+              </MobileSection>
 
               {clearAllItem}
             </div>
@@ -400,17 +396,15 @@ export function CalendarFilters({
                 </DropdownMenuSubContent>
               </DropdownMenuSub>
 
-              {showAdminMarkers && (
-                <DropdownMenuSub>
-                  <FilterSubTrigger
-                    label={t("admin_marker")}
-                    count={selectedAdminMarkers.size}
-                  />
-                  <DropdownMenuSubContent className="w-60 border-black/60 p-0">
-                    {adminMarkerOptions}
-                  </DropdownMenuSubContent>
-                </DropdownMenuSub>
-              )}
+              <DropdownMenuSub>
+                <FilterSubTrigger
+                  label={t("admin_marker")}
+                  count={selectedAdminMarkers.size}
+                />
+                <DropdownMenuSubContent className="w-60 border-black/60 p-0">
+                  {adminMarkerOptions}
+                </DropdownMenuSubContent>
+              </DropdownMenuSub>
 
               {clearAllItem}
             </>

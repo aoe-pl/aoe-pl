@@ -14,7 +14,6 @@ interface WeekViewProps {
   matchUrlBase: string;
   selectedDay?: Date | null;
   onDaySelect?: (day: Date) => void;
-  showAdminMarker?: boolean;
 }
 
 export function WeekView({
@@ -25,7 +24,6 @@ export function WeekView({
   matchUrlBase,
   selectedDay,
   onDaySelect,
-  showAdminMarker = false,
 }: WeekViewProps) {
   const locale = getDateFnsLocale(useLocale());
   const days = buildWeekDays(currentWeekStart);
@@ -58,7 +56,12 @@ export function WeekView({
               onClick={() => onDaySelect?.(day)}
             >
               <p className="text-medieval-gold-muted py-2 text-center text-sm font-semibold tracking-wide uppercase">
-                {format(day, "EEEE", { locale })}
+                <span className="hidden xl:inline">
+                  {format(day, "EEEE", { locale })}
+                </span>
+                <span className="xl:hidden">
+                  {format(day, "EEE", { locale })}
+                </span>
               </p>
               <span
                 className={cn(
@@ -105,7 +108,7 @@ export function WeekView({
                         player1={p1}
                         player2={p2}
                         href={`${matchUrlBase}/${m.matchNumber}`}
-                        showAdminMarker={showAdminMarker}
+                        hideGroupLabelOnNarrow
                       />
                     );
                   })}

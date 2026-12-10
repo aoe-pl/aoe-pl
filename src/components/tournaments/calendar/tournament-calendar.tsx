@@ -103,7 +103,6 @@ export function TournamentCalendar({
         selectedPlayers={selectedPlayers}
         selectedStatuses={selectedStatuses}
         selectedAdminMarkers={selectedAdminMarkers}
-        showAdminMarkers={isAdmin}
         onGroupToggle={toggleGroup}
         onPlayerToggle={togglePlayer}
         onStatusToggle={toggleStatus}
@@ -140,7 +139,6 @@ export function TournamentCalendar({
           matchUrlBase={matchUrlBase}
           selectedDay={selectedDay}
           onDaySelect={handleDaySelect}
-          showAdminMarker={isAdmin}
         />
       </div>
 

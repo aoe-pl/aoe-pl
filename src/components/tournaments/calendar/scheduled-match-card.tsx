@@ -31,7 +31,6 @@ interface ScheduledMatchCardProps {
   player2: CalendarPlayer;
   matchUrlBase: string;
   canAct: boolean;
-  showAdminMarker?: boolean;
   onReschedule: (row: TournamentMatchRow) => void;
   onCancel: (row: TournamentMatchRow) => void;
 }
@@ -43,7 +42,6 @@ export function ScheduledMatchCard({
   player2,
   matchUrlBase,
   canAct,
-  showAdminMarker = false,
   onReschedule,
   onCancel,
 }: ScheduledMatchCardProps) {
@@ -57,7 +55,6 @@ export function ScheduledMatchCard({
         player1={player1}
         player2={player2}
         href={`${matchUrlBase}/${match.matchNumber}`}
-        showAdminMarker={showAdminMarker}
         reserveActionSpace={canAct}
       />
       {canAct && (

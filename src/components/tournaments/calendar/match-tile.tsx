@@ -15,8 +15,8 @@ interface MatchTileProps {
   player1: CalendarPlayer;
   player2: CalendarPlayer;
   href: string;
-  showAdminMarker?: boolean;
   reserveActionSpace?: boolean;
+  hideGroupLabelOnNarrow?: boolean;
 }
 
 export function MatchTile({
@@ -25,8 +25,8 @@ export function MatchTile({
   player1,
   player2,
   href,
-  showAdminMarker = false,
   reserveActionSpace = false,
+  hideGroupLabelOnNarrow = false,
 }: MatchTileProps) {
   const t = useTranslations("tournament.calendar");
   const tMatches = useTranslations("tournament.matches");
@@ -54,8 +54,7 @@ export function MatchTile({
 
   const isCompleted =
     match.status === CalendarMatchStatus.Completed && !isVerified;
-  const showAdminMarkerIcon =
-    showAdminMarker && !!adminMarker && !!AdminMarkerIcon;
+  const showAdminMarkerIcon = !!adminMarker && !!AdminMarkerIcon;
 
   const hasFooter =
     isStreamed || showAdminMarkerIcon || isVerified || isCompleted;
@@ -69,14 +68,20 @@ export function MatchTile({
     >
       <div className="px-2.5 py-1.5">
         {/* Group label + time */}
-        <div className="flex items-center justify-between gap-2">
+        <div
+          className={`flex items-center justify-between gap-2 ${
+            hideGroupLabelOnNarrow ? "@container" : ""
+          }`}
+        >
           <span
-            className="rounded-sm px-1 py-1 text-[10px] font-semibold"
+            className={`rounded-sm px-1 py-1 text-[10px] font-semibold ${
+              hideGroupLabelOnNarrow ? "hidden @min-[6rem]:inline" : ""
+            }`}
             style={{ backgroundColor: group.color, color: textColor }}
           >
             {group.isRotational ? t("rotations") : group.name}
           </span>
-          <span className="text-primary shrink-0 text-[12px] font-medium tabular-nums">
+          <span className="text-primary ml-auto shrink-0 text-[12px] font-medium tabular-nums">
             {mounted ? format(match.date, "HH:mm") : "--:--"}
           </span>
         </div>
