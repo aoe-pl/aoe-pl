@@ -19,7 +19,7 @@ import { isTournamentReadOnly } from "@/lib/helpers/tournament-lock";
 import { getTournament } from "@/lib/helpers/tournament-page-data";
 import { tournamentMatchRepository } from "@/lib/repositories/tournamentMatchRepository";
 import { usersRepository } from "@/lib/repositories/usersRepository";
-import { getPlayerProfileIdFromCompanionUrl } from "@/lib/utils";
+import { getPlayerProfileIdFromCompanionUrl, toAbsoluteUrl } from "@/lib/utils";
 import { auth } from "@/server/auth";
 import { getTranslations } from "next-intl/server";
 import { notFound } from "next/navigation";
@@ -252,7 +252,10 @@ export default async function TournamentMatchPage({
                     {streams.map((stream) => {
                       const streamerName =
                         stream.streamer.name ?? t("stream.unknown_streamer");
-                      const streamUrl = stream.streamer.streamUrl;
+                      const streamUrl = toAbsoluteUrl(
+                        stream.streamer.streamUrl,
+                      );
+                      const vodUrl = toAbsoluteUrl(stream.vodUrl);
                       const streamMeta = STREAM_TYPE_META[stream.streamType];
                       const StreamIcon = streamMeta.icon;
                       const isVod = stream.streamType === "VOD";
@@ -297,9 +300,9 @@ export default async function TournamentMatchPage({
                               ) : (
                                 <span>{streamerName}</span>
                               ))}
-                            {stream.vodUrl ? (
+                            {vodUrl ? (
                               <a
-                                href={stream.vodUrl}
+                                href={vodUrl}
                                 target="_blank"
                                 rel="noopener noreferrer"
                                 className={

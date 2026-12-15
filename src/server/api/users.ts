@@ -90,7 +90,7 @@ export const usersRouter = createTRPCRouter({
     .input(
       z.object({
         userId: z.string().optional(),
-        url: z.string().url("Invalid URL").optional().or(z.literal("")),
+        url: z.httpUrl().trim().max(2048).optional().or(z.literal("")),
       }),
     )
     .mutation(async ({ input, ctx }) => {
@@ -114,7 +114,7 @@ export const usersRouter = createTRPCRouter({
     .input(
       z.object({
         userId: z.string().optional(),
-        url: z.string().url("Invalid URL").optional().or(z.literal("")),
+        url: z.httpUrl().trim().max(2048).optional().or(z.literal("")),
       }),
     )
     .mutation(async ({ input, ctx }) => {

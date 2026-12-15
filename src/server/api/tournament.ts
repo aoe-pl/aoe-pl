@@ -1247,7 +1247,7 @@ export const tournamentRouter = createTRPCRouter({
           matchId: z.string(),
           streamType: z.nativeEnum(StreamType),
           scheduledStartTime: z.date().optional(),
-          vodUrl: z.string().url().optional(),
+          vodUrl: z.httpUrl().trim().max(2048).optional(),
         }),
       )
       .mutation(async ({ input, ctx }) => {

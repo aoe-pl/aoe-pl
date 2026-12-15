@@ -19,6 +19,7 @@ import {
   SelectTrigger,
   SelectValue,
 } from "@/components/ui/select";
+import { isHttpUrl } from "@/lib/utils";
 import { api } from "@/trpc/react";
 import type { StreamType } from "@prisma/client";
 import { format } from "date-fns";
@@ -138,9 +139,7 @@ export function MatchStreamPanel({
       const trimmed = vodValue.trim();
       if (!trimmed) return;
 
-      try {
-        new URL(trimmed);
-      } catch {
+      if (!isHttpUrl(trimmed)) {
         toast.error(t("vod_invalid_url"));
         return;
       }
