@@ -39,14 +39,12 @@ export function TournamentCalendar({
     selectedGroups,
     selectedPlayers,
     selectedStatuses,
-    selectedAdminMarkers,
     filteredMatches,
     eligiblePlayers,
     isFiltered,
     toggleGroup,
     togglePlayer,
     toggleStatus,
-    toggleAdminMarker,
     clearFilters,
   } = useCalendarFilters(calendarMatches, calendarPlayers);
 
@@ -102,11 +100,9 @@ export function TournamentCalendar({
         selectedGroups={selectedGroups}
         selectedPlayers={selectedPlayers}
         selectedStatuses={selectedStatuses}
-        selectedAdminMarkers={selectedAdminMarkers}
         onGroupToggle={toggleGroup}
         onPlayerToggle={togglePlayer}
         onStatusToggle={toggleStatus}
-        onAdminMarkerToggle={toggleAdminMarker}
         onClearAll={clearFilters}
       />
 
@@ -174,6 +170,7 @@ export function TournamentCalendar({
               ?.nickname ?? "TBD"
           }
           groupName={schedulingMatch.match.group?.name ?? null}
+          canClearDate={schedulingMatch.match.matchDate !== null}
           onClose={() => setSchedulingMatch(null)}
         />
       )}

@@ -44,7 +44,6 @@ import type {
   TournamentSeries,
 } from "@prisma/client";
 import {
-  AdminStreamStatus,
   BracketType,
   MatchStatus,
   RegistrationFieldType,
@@ -1237,16 +1236,18 @@ export const tournamentRouter = createTRPCRouter({
       }),
 
     /**
-     * Marks a match as going to be streamed by the current user. Available to
-     * every signed-in user. When the user has no stream link stored yet, one
-     * can be provided and is saved on their profile.
+     * Adds or updates the current user's stream/VOD entry for a match. POV
+     * streams are restricted to match participants, live links come from the
+     * user's profile, live POV/cast times follow the match time, and recorded
+     * games accept a custom start time. VOD entries use a supplied video URL.
      */
     markStream: protectedProcedure
       .input(
         z.object({
           matchId: z.string(),
-          streamUrl: z.string().url().optional().or(z.literal("")),
           streamType: z.nativeEnum(StreamType),
+          scheduledStartTime: z.date().optional(),
+          vodUrl: z.string().url().optional(),
         }),
       )
       .mutation(async ({ input, ctx }) => {
@@ -1255,64 +1256,94 @@ export const tournamentRouter = createTRPCRouter({
 
         const match = await db.tournamentMatch.findUnique({
           where: { id: input.matchId },
-          select: { id: true, matchDate: true },
+          select: {
+            id: true,
+            matchDate: true,
+            TournamentMatchParticipant: {
+              include: { participant: { select: { userId: true } } },
+            },
+          },
         });
 
         if (!match) throw new TRPCError({ code: "NOT_FOUND" });
 
-        // Persist a newly provided link on the user's profile.
-        const providedUrl = input.streamUrl?.trim();
-        if (providedUrl) {
-          await usersRepository.updateOwnStreamUrl(userId, providedUrl);
+        const isParticipant = match.TournamentMatchParticipant.some(
+          (slot) => slot.participant?.userId === userId,
+        );
+
+        if (input.streamType === StreamType.POV && !isParticipant) {
+          throw new TRPCError({
+            code: "FORBIDDEN",
+            message: "POV stream is only available to match participants.",
+          });
         }
 
-        const streamUrl =
-          providedUrl ?? (await usersRepository.getUserStreamUrl(userId));
+        const isVod = input.streamType === StreamType.VOD;
+        let scheduledStartTime: Date | null = null;
+        let scheduledStreamLive = false;
 
-        if (!streamUrl) {
-          throw new TRPCError({
-            code: "BAD_REQUEST",
-            message: "STREAM_URL_REQUIRED",
-          });
+        if (isVod) {
+          if (!input.vodUrl) {
+            throw new TRPCError({
+              code: "BAD_REQUEST",
+              message: "VOD_URL_REQUIRED",
+            });
+          }
+        } else {
+          const streamUrl = await usersRepository.getUserStreamUrl(userId);
+
+          if (!streamUrl) {
+            throw new TRPCError({
+              code: "BAD_REQUEST",
+              message: "STREAM_URL_REQUIRED",
+            });
+          }
+
+          const isRecorded = input.streamType === StreamType.RECORDED;
+          scheduledStartTime = isRecorded
+            ? (input.scheduledStartTime ?? null)
+            : match.matchDate;
+          scheduledStreamLive = !isRecorded;
+
+          if (isRecorded && !scheduledStartTime) {
+            throw new TRPCError({
+              code: "BAD_REQUEST",
+              message: "STREAM_START_TIME_REQUIRED",
+            });
+          }
         }
 
         return tournamentMatchRepository.markMatchAsStreamed(
           match.id,
           userId,
-          streamUrl,
-          match.matchDate,
+          scheduledStartTime,
           input.streamType,
+          scheduledStreamLive,
+          isVod ? (input.vodUrl ?? null) : null,
         );
       }),
 
-    /** Removes the current user's stream entry from a match. */
-    unmarkStream: protectedProcedure
-      .input(z.object({ matchId: z.string() }))
+    /** Removes a stream/VOD entry. Owners and admins may remove entries. */
+    removeStream: protectedProcedure
+      .input(z.object({ streamId: z.string() }))
       .mutation(async ({ input, ctx }) => {
         const userId = ctx.session.user.id;
-        await assertMatchTournamentEditable(input.matchId);
+        const stream = await db.tournamentMatchStream.findUnique({
+          where: { id: input.streamId },
+          select: { id: true, streamerId: true, tournamentMatchId: true },
+        });
 
-        return tournamentMatchRepository.unmarkMatchAsStreamed(
-          input.matchId,
-          userId,
-        );
-      }),
+        if (!stream) throw new TRPCError({ code: "NOT_FOUND" });
 
-    /** Admin-only coverage status shown only to admins. */
-    setAdminStreamStatus: adminProcedure
-      .input(
-        z.object({
-          matchId: z.string(),
-          status: z.nativeEnum(AdminStreamStatus).nullable(),
-        }),
-      )
-      .mutation(async ({ input }) => {
-        await assertMatchTournamentEditable(input.matchId);
+        await assertMatchTournamentEditable(stream.tournamentMatchId);
 
-        return tournamentMatchRepository.setAdminStreamStatus(
-          input.matchId,
-          input.status,
-        );
+        const isAdmin = await usersRepository.isUserAdmin(userId);
+
+        if (stream.streamerId !== userId && !isAdmin) {
+          throw new TRPCError({ code: "FORBIDDEN" });
+        }
+
+        return tournamentMatchRepository.removeMatchStream(stream.id);
       }),
 
     // Secure match scheduling for participants. Only admins or participants of the match can schedule or unschedule it.
@@ -1346,6 +1377,11 @@ export const tournamentRouter = createTRPCRouter({
           },
         );
 
+        await tournamentMatchRepository.syncLiveStreamsToMatchDate(
+          input.id,
+          input.matchDate,
+        );
+
         await notifyMatchScheduled(input.id);
 
         return updated;
@@ -1377,6 +1413,11 @@ export const tournamentRouter = createTRPCRouter({
           where: { id: input.id },
           data: { status: MatchStatus.PENDING, matchDate: null },
         });
+
+        await tournamentMatchRepository.syncLiveStreamsToMatchDate(
+          input.id,
+          null,
+        );
 
         await notifyMatchUnscheduled(input.id);
 

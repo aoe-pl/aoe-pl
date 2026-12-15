@@ -1,7 +1,7 @@
 "use client";
 
 import { useMemo } from "react";
-import type { AdminStreamStatus, StreamType } from "@prisma/client";
+import type { StreamType } from "@prisma/client";
 import {
   CalendarMatchStatus,
   type CalendarGroup,
@@ -14,7 +14,6 @@ export interface TournamentMatchRow {
   matchNumber: number;
   matchDate: Date | null;
   status: "PENDING" | "SCHEDULED" | "COMPLETED" | "ADMIN_APPROVED";
-  adminStreamStatus: AdminStreamStatus | null;
   group: MatchRowGroup | null;
   TournamentMatchParticipant: MatchRowParticipant[];
   TournamentMatchStream: MatchRowStream[];
@@ -33,7 +32,7 @@ interface MatchRowParticipant {
 }
 interface MatchRowStream {
   status: "SCHEDULED" | "LIVE" | "COMPLETED" | "CANCELLED";
-  streamType: StreamType | null;
+  streamType: StreamType;
 }
 
 interface CalendarData {
@@ -103,11 +102,7 @@ export function useCalendarData(rows: TournamentMatchRow[]): CalendarData {
       const activeStreams = streams.filter((s) => s.status !== "CANCELLED");
       const hasAny = activeStreams.length > 0;
       const streamTypes = [
-        ...new Set(
-          activeStreams
-            .map((stream) => stream.streamType)
-            .filter((type): type is StreamType => type !== null),
-        ),
+        ...new Set(activeStreams.map((stream) => stream.streamType)),
       ];
 
       const status =
@@ -123,7 +118,6 @@ export function useCalendarData(rows: TournamentMatchRow[]): CalendarData {
         player1Id: p1.id,
         player2Id: p2.id,
         status,
-        adminStreamStatus: row.adminStreamStatus,
         isStreamed: hasAny,
         streamTypes,
         isVerified: row.status === "ADMIN_APPROVED",

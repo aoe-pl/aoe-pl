@@ -1040,15 +1040,12 @@
       "player": "Player",
       "search_players_or_group": "Search player or group",
       "filters": {
-        "all_statuses": "All statuses",
-        "all_markers": "All markers",
-        "no_marker": "No marker"
+        "all_statuses": "All statuses"
       },
       "columns": {
         "players": "Players",
         "group": "Group",
         "status": "Status",
-        "marker": "Marker",
         "stream": "Stream",
         "date": "Date"
       },
@@ -1074,36 +1071,34 @@
         "label": "Match mode"
       },
       "stream": {
-        "title": "Stream",
-        "label": "Streamed by",
+        "label": "Streams & VODs",
         "will_be_streamed": "Will be streamed",
-        "mark_button": "I will stream",
-        "update_button": "Update stream",
-        "unmark_button": "Remove stream",
-        "marked_toast": "Match marked as going to be streamed",
-        "unmarked_toast": "Stream removed",
-        "dialog_title": "Stream this match",
-        "dialog_description": "Add the link to your stream. It will be saved to your profile and reused for future matches.",
-        "placeholder": "https://twitch.tv/...",
-        "type_label": "Stream type",
+        "mark_button": "Stream / VOD",
+        "remove_button": "Remove",
+        "marked_toast": "Saved",
+        "removed_toast": "Removed",
+        "dialog_title": "Stream or VOD",
+        "dialog_description": "Add or update a stream or VOD link for this match. Your live stream link is taken from your profile.",
+        "type_label": "Type",
         "type": {
-          "placeholder": "Select stream type",
-          "pov": "POV",
-          "commentary": "Commentary"
+          "placeholder": "Select type",
+          "pov": "Player POV",
+          "commentary": "Live cast",
+          "recorded": "Recorded game cast",
+          "vod": "VOD"
         },
-        "confirm": "Save & mark",
+        "date_label": "Stream date",
+        "time_label": "Stream time",
+        "live_match_indicator": "Live stream of the match",
+        "vod_label": "VOD link",
+        "vod_placeholder": "https://youtube.com/...",
+        "vod_invalid_url": "Incorrect URL",
+        "vod_link": "VOD",
+        "profile_link_required": "Set your stream link in your profile before marking a stream.",
+        "profile_link": "Go to profile",
+        "confirm": "Save",
         "cancel": "Cancel",
         "unknown_streamer": "Unknown streamer"
-      },
-      "admin_stream": {
-        "title": "Admin marker",
-        "none": "Not set",
-        "will_be_commentated": "Will be commentated",
-        "will_be_watched": "Will be watched",
-        "watched": "Watched",
-        "commentated": "Commentated",
-        "will_be_streamed_live": "Will be streamed live",
-        "updated_toast": "Coverage status updated"
       },
       "recordings": {
         "upload_button": "Upload recs",

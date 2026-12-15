@@ -68,16 +68,16 @@ export function MatchDraftsPanel({
 
   const drafts: DraftConfig[] = [
     {
-      type: "civ",
-      label: t("civ"),
-      draftKey: currentCivDraftKey,
-      hasPreset: hasCivPreset,
-    },
-    {
       type: "map",
       label: t("map"),
       draftKey: currentMapDraftKey,
       hasPreset: hasMapPreset,
+    },
+    {
+      type: "civ",
+      label: t("civ"),
+      draftKey: currentCivDraftKey,
+      hasPreset: hasCivPreset,
     },
   ];
 

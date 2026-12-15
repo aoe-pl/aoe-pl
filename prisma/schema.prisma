@@ -447,7 +447,6 @@ model TournamentMatch {
   TournamentMatchMode        TournamentMatchMode?         @relation(fields: [tournamentMatchModeId], references: [id])
   TournamentMatchParticipant TournamentMatchParticipant[] @relation("MatchParticipants")
   TournamentMatchStream      TournamentMatchStream[]
-  adminStreamStatus          AdminStreamStatus?
 }
 
 model TournamentMatchStream {
@@ -456,13 +455,13 @@ model TournamentMatchStream {
   streamerId          String
   status              StreamStatus
   scheduledStartTime  DateTime?
-  streamUrl           String?
+  vodUrl              String?
   scheduledStreamLive Boolean
   streamType          StreamType
   streamer            User            @relation(fields: [streamerId], references: [id])
   tournamentMatch     TournamentMatch @relation(fields: [tournamentMatchId], references: [id], onDelete: Cascade)
 
-  @@unique([tournamentMatchId, streamerId])
+  @@unique([tournamentMatchId, streamerId, streamType])
 }
 
 model TournamentMatchParticipant {
@@ -553,15 +552,10 @@ enum StreamStatus {
 enum StreamType {
   POV
   COMMENTARY
+  RECORDED
+  VOD
 }
 
-enum AdminStreamStatus {
-  WILL_BE_COMMENTATED
-  WILL_BE_WATCHED
-  WATCHED
-  COMMENTATED
-  WILL_BE_STREAMED_LIVE
-}
 
 enum ParticipantStatus {
   REGISTERED

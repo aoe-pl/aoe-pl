@@ -76,7 +76,6 @@ export function ScheduledMatchCard({
                   matchNumber: match.matchNumber,
                   matchDate: match.date,
                   status: "SCHEDULED",
-                  adminStreamStatus: null,
                   group: {
                     id: group.id,
                     name: group.name,
@@ -137,7 +136,6 @@ export function ScheduledMatchCard({
                           matchNumber: match.matchNumber,
                           matchDate: match.date,
                           status: "SCHEDULED",
-                          adminStreamStatus: null,
                           group: null,
                           TournamentMatchParticipant: [],
                           TournamentMatchStream: [],

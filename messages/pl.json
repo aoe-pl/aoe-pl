@@ -1040,15 +1040,12 @@
       "player": "Gracz",
       "search_players_or_group": "Szukaj gracza lub grupy",
       "filters": {
-        "all_statuses": "Wszystkie statusy",
-        "all_markers": "Wszystkie znaczniki",
-        "no_marker": "Brak znacznika"
+        "all_statuses": "Wszystkie statusy"
       },
       "columns": {
         "players": "Gracze",
         "group": "Grupa",
         "status": "Status",
-        "marker": "Znacznik",
         "stream": "Stream",
         "date": "Data"
       },
@@ -1074,37 +1071,34 @@
         "label": "Tryb meczu"
       },
       "stream": {
-        "title": "Stream",
-        "label": "Streamuje",
+        "label": "Streamy i VOD",
         "will_be_streamed": "Będzie streamowany",
-        "mark_button": "Będę streamować",
-        "update_button": "Zaktualizuj stream",
-        "unmark_button": "Usuń stream",
-        "marked_toast": "Mecz oznaczony jako planowany do streamowania",
-        "unmarked_toast": "Stream usunięty",
-        "dialog_title": "Streamuj ten mecz",
-        "dialog_description": "Dodaj link do swojego streama. Zostanie zapisany w Twoim profilu i użyty w przyszłych meczach.",
-        "placeholder": "https://twitch.tv/...",
-        "link_saved_hint": "Link zostanie zapisany w Twoim profilu.",
-        "type_label": "Typ streama",
+        "mark_button": "Stream / VOD",
+        "remove_button": "Usuń",
+        "marked_toast": "Zapisano",
+        "removed_toast": "Usunięto",
+        "dialog_title": "Stream lub VOD",
+        "dialog_description": "Dodaj lub zaktualizuj stream lub link VOD dla tego meczu. Link do streama na żywo zostanie pobrany z Twojego profilu.",
+        "type_label": "Typ",
         "type": {
-          "placeholder": "Wybierz typ streama",
-          "pov": "POV",
-          "commentary": "Komentarz"
+          "placeholder": "Wybierz typ",
+          "pov": "POV gracza",
+          "commentary": "Komentarz na żywo",
+          "recorded": "Komentarz z nagrań",
+          "vod": "VOD"
         },
-        "confirm": "Zapisz i oznacz",
+        "date_label": "Data streama",
+        "time_label": "Godzina streama",
+        "live_match_indicator": "Komentarz na żywo",
+        "vod_label": "Link VOD",
+        "vod_placeholder": "https://youtube.com/...",
+        "vod_invalid_url": "Nieprawidłowy URL",
+        "vod_link": "VOD",
+        "profile_link_required": "Ustaw link do streama w profilu przed oznaczeniem streama.",
+        "profile_link": "Przejdź do profilu",
+        "confirm": "Zapisz",
         "cancel": "Anuluj",
         "unknown_streamer": "Nieznany streamer"
-      },
-      "admin_stream": {
-        "title": "Znacznik admina",
-        "none": "Nie ustawiono",
-        "will_be_commentated": "Będzie komentowany",
-        "will_be_watched": "Będzie oglądany",
-        "watched": "Obejrzany",
-        "commentated": "Skomentowany",
-        "will_be_streamed_live": "Będzie streamowany na żywo",
-        "updated_toast": "Zaktualizowano status transmisji"
       },
       "recordings": {
         "upload_button": "Wrzuć nagrania",
