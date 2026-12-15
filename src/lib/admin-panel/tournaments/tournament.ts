@@ -89,7 +89,7 @@ const tournamentFormSchema = z
     imageKey: z.string().nullish(),
     isTeamBased: z.boolean(),
     startDate: z.date({
-      required_error: "admin.tournaments.form.validation.start_date_required",
+      error: "admin.tournaments.form.validation.start_date_required",
     }),
     endDate: z.date().optional(),
     participantsLimit: z.number().int().positive().optional(),

@@ -1,6 +1,5 @@
 "use client";
 
-import { ADMIN_MARKER_META } from "@/components/tournaments/matches/admin-stream-marker";
 import { Button } from "@/components/ui";
 import {
   DropdownMenu,
@@ -18,7 +17,6 @@ import { ChevronDown, ListFilter, X } from "lucide-react";
 import { useTranslations } from "next-intl";
 import { useEffect, useMemo, useState } from "react";
 import type { ReactNode } from "react";
-import type { AdminStreamStatus } from "@prisma/client";
 import {
   CalendarMatchStatus,
   type CalendarGroup,
@@ -31,11 +29,9 @@ interface CalendarFiltersProps {
   selectedGroups: Set<string>;
   selectedPlayers: Set<string>;
   selectedStatuses: Set<CalendarMatchStatus>;
-  selectedAdminMarkers: Set<AdminStreamStatus>;
   onGroupToggle: (id: string) => void;
   onPlayerToggle: (id: string) => void;
   onStatusToggle: (status: CalendarMatchStatus) => void;
-  onAdminMarkerToggle: (marker: AdminStreamStatus) => void;
   onClearAll: () => void;
 }
 
@@ -43,10 +39,6 @@ const STATUS_OPTIONS = [
   { value: CalendarMatchStatus.Scheduled, labelKey: "status.scheduled" },
   { value: CalendarMatchStatus.Completed, labelKey: "status.completed" },
 ] as const;
-
-const ADMIN_MARKER_VALUES = Object.keys(
-  ADMIN_MARKER_META,
-) as (keyof typeof ADMIN_MARKER_META)[];
 
 function useMediaQuery(query: string) {
   const [matches, setMatches] = useState(false);
@@ -147,11 +139,9 @@ export function CalendarFilters({
   selectedGroups,
   selectedPlayers,
   selectedStatuses,
-  selectedAdminMarkers,
   onGroupToggle,
   onPlayerToggle,
   onStatusToggle,
-  onAdminMarkerToggle,
   onClearAll,
 }: CalendarFiltersProps) {
   const t = useTranslations("tournament.calendar.filters");
@@ -160,15 +150,12 @@ export function CalendarFilters({
   const [open, setOpen] = useState(false);
   const [playerSearch, setPlayerSearch] = useState("");
   const [mobileSection, setMobileSection] = useState<
-    "groups" | "players" | "status" | "admin" | null
+    "groups" | "players" | "status" | null
   >(null);
   const isMobile = useMediaQuery("(max-width: 639px)");
 
   const activeCount =
-    selectedGroups.size +
-    selectedPlayers.size +
-    selectedStatuses.size +
-    selectedAdminMarkers.size;
+    selectedGroups.size + selectedPlayers.size + selectedStatuses.size;
   const hasFilter = activeCount > 0;
 
   const filteredPlayers = useMemo(() => {
@@ -229,22 +216,6 @@ export function CalendarFilters({
       <span>{tMatches(status.labelKey)}</span>
     </CheckboxOption>
   ));
-
-  const adminMarkerOptions = ADMIN_MARKER_VALUES.map((value) => {
-    const marker = ADMIN_MARKER_META[value];
-    const MarkerIcon = marker.icon;
-
-    return (
-      <CheckboxOption
-        key={value}
-        checked={selectedAdminMarkers.has(value)}
-        onToggle={() => onAdminMarkerToggle(value)}
-      >
-        <MarkerIcon className={cn("h-4 w-4 shrink-0", marker.className)} />
-        <span>{tMatches(marker.labelKey)}</span>
-      </CheckboxOption>
-    );
-  });
 
   const clearAllItem = hasFilter ? (
     <>
@@ -344,19 +315,6 @@ export function CalendarFilters({
                 {statusOptions}
               </MobileSection>
 
-              <MobileSection
-                title={t("admin_marker")}
-                count={selectedAdminMarkers.size}
-                open={mobileSection === "admin"}
-                onToggle={() =>
-                  setMobileSection((current) =>
-                    current === "admin" ? null : "admin",
-                  )
-                }
-              >
-                {adminMarkerOptions}
-              </MobileSection>
-
               {clearAllItem}
             </div>
           ) : (
@@ -393,16 +351,6 @@ export function CalendarFilters({
                 />
                 <DropdownMenuSubContent className="w-48 border-black/60 p-0">
                   {statusOptions}
-                </DropdownMenuSubContent>
-              </DropdownMenuSub>
-
-              <DropdownMenuSub>
-                <FilterSubTrigger
-                  label={t("admin_marker")}
-                  count={selectedAdminMarkers.size}
-                />
-                <DropdownMenuSubContent className="w-60 border-black/60 p-0">
-                  {adminMarkerOptions}
                 </DropdownMenuSubContent>
               </DropdownMenuSub>
 

@@ -1,6 +1,5 @@
 "use client";
 
-import type { AdminStreamStatus } from "@prisma/client";
 import { useEffect, useMemo, useState } from "react";
 import {
   type CalendarMatchStatus,
@@ -12,14 +11,12 @@ interface CalendarFiltersResult {
   selectedGroups: Set<string>;
   selectedPlayers: Set<string>;
   selectedStatuses: Set<CalendarMatchStatus>;
-  selectedAdminMarkers: Set<AdminStreamStatus>;
   filteredMatches: CalendarMatch[];
   eligiblePlayers: CalendarPlayer[];
   isFiltered: boolean;
   toggleGroup: (id: string) => void;
   togglePlayer: (id: string) => void;
   toggleStatus: (status: CalendarMatchStatus) => void;
-  toggleAdminMarker: (marker: AdminStreamStatus) => void;
   clearFilters: () => void;
 }
 
@@ -41,9 +38,6 @@ export function useCalendarFilters(
   const [selectedStatuses, setSelectedStatuses] = useState<
     Set<CalendarMatchStatus>
   >(new Set());
-  const [selectedAdminMarkers, setSelectedAdminMarkers] = useState<
-    Set<AdminStreamStatus>
-  >(new Set());
 
   const filteredMatches = useMemo(() => {
     return calendarMatches.filter((m) => {
@@ -57,22 +51,9 @@ export function useCalendarFilters(
         return false;
       if (selectedStatuses.size > 0 && !selectedStatuses.has(m.status))
         return false;
-      if (selectedAdminMarkers.size > 0) {
-        if (
-          m.adminStreamStatus == null ||
-          !selectedAdminMarkers.has(m.adminStreamStatus)
-        )
-          return false;
-      }
       return true;
     });
-  }, [
-    selectedGroups,
-    selectedPlayers,
-    selectedStatuses,
-    selectedAdminMarkers,
-    calendarMatches,
-  ]);
+  }, [selectedGroups, selectedPlayers, selectedStatuses, calendarMatches]);
 
   // Players eligible for the player filter — scoped to the selected groups.
   const eligiblePlayers = useMemo(() => {
@@ -109,33 +90,25 @@ export function useCalendarFilters(
     setSelectedStatuses((prev) => toggleInSet(prev, status));
   }
 
-  function toggleAdminMarker(marker: AdminStreamStatus) {
-    setSelectedAdminMarkers((prev) => toggleInSet(prev, marker));
-  }
-
   function clearFilters() {
     setSelectedGroups(new Set());
     setSelectedPlayers(new Set());
     setSelectedStatuses(new Set());
-    setSelectedAdminMarkers(new Set());
   }
 
   return {
     selectedGroups,
     selectedPlayers,
     selectedStatuses,
-    selectedAdminMarkers,
     filteredMatches,
     eligiblePlayers,
     isFiltered:
       selectedGroups.size > 0 ||
       selectedPlayers.size > 0 ||
-      selectedStatuses.size > 0 ||
-      selectedAdminMarkers.size > 0,
+      selectedStatuses.size > 0,
     toggleGroup,
     togglePlayer,
     toggleStatus,
-    toggleAdminMarker,
     clearFilters,
   };
 }

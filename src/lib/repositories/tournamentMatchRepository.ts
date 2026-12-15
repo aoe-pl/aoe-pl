@@ -7,12 +7,7 @@ import {
 } from "@/lib/tournaments/group-match-pairs";
 import { createAoe2RecsService } from "@/lib/storage";
 import { db } from "@/server/db";
-import type {
-  AdminStreamStatus,
-  MatchStatus,
-  Prisma,
-  StreamType,
-} from "@prisma/client";
+import type { MatchStatus, Prisma, StreamType } from "@prisma/client";
 
 const upcomingMatchesInclude = {
   TournamentMatchParticipant: {
@@ -590,51 +585,53 @@ export const tournamentMatchRepository = {
   async markMatchAsStreamed(
     matchId: string,
     streamerId: string,
-    streamUrl: string | null,
-    scheduledStartTime: Date | null = null,
+    scheduledStartTime: Date | null,
     streamType: StreamType,
+    scheduledStreamLive: boolean,
+    vodUrl: string | null,
   ) {
     return db.tournamentMatchStream.upsert({
       where: {
-        tournamentMatchId_streamerId: {
+        tournamentMatchId_streamerId_streamType: {
           tournamentMatchId: matchId,
           streamerId,
+          streamType,
         },
       },
       create: {
         tournamentMatchId: matchId,
         streamerId,
         status: "SCHEDULED",
-        streamUrl,
         scheduledStartTime,
-        scheduledStreamLive: true,
+        scheduledStreamLive,
         streamType,
+        vodUrl,
       },
       update: {
         status: "SCHEDULED",
-        streamUrl,
         scheduledStartTime,
-        streamType,
+        scheduledStreamLive,
+        vodUrl,
       },
       include: matchStreamsInclude,
     });
   },
 
-  /** Removes the stream entry a streamer created for a match. */
-  async unmarkMatchAsStreamed(matchId: string, streamerId: string) {
-    return db.tournamentMatchStream.deleteMany({
-      where: { tournamentMatchId: matchId, streamerId },
+  /** Keeps live POV/cast stream times aligned with a rescheduled match. */
+  async syncLiveStreamsToMatchDate(matchId: string, matchDate: Date | null) {
+    return db.tournamentMatchStream.updateMany({
+      where: {
+        tournamentMatchId: matchId,
+        streamType: { in: ["POV", "COMMENTARY"] },
+      },
+      data: { scheduledStartTime: matchDate },
     });
   },
 
-  /** Sets (or clears) the admin-only coverage status of a match. */
-  async setAdminStreamStatus(
-    matchId: string,
-    status: AdminStreamStatus | null,
-  ) {
-    return db.tournamentMatch.update({
-      where: { id: matchId },
-      data: { adminStreamStatus: status },
+  /** Removes a single stream/VOD entry by id. */
+  async removeMatchStream(streamId: string) {
+    return db.tournamentMatchStream.deleteMany({
+      where: { id: streamId },
     });
   },
 
