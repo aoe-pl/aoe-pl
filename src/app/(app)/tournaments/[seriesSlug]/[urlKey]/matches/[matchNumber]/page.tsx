@@ -1,4 +1,3 @@
-import { MatchAdminStreamPanel } from "@/components/tournaments/matches/match-admin-stream-panel";
 import { MatchApprovalPanel } from "@/components/tournaments/matches/match-approval-panel";
 import { MatchDateLabel } from "@/components/tournaments/matches/match-date-label";
 import { MatchDraftsPanel } from "@/components/tournaments/matches/match-drafts-panel";
@@ -12,6 +11,7 @@ import { MatchScoreboard } from "@/components/tournaments/matches/match-scoreboa
 import { MatchSpoilerProvider } from "@/components/tournaments/matches/match-spoiler-context";
 import { MatchSpoilerToggle } from "@/components/tournaments/matches/match-spoiler-toggle";
 import { MatchStreamPanel } from "@/components/tournaments/matches/match-stream-panel";
+import { MatchStreamRemoveButton } from "@/components/tournaments/matches/match-stream-remove-button";
 import { STREAM_TYPE_META } from "@/components/tournaments/matches/stream-type-meta";
 import { parsePresetKey } from "@/lib/aoe2cm";
 import { formatMatchModeName } from "@/lib/helpers/match-mode";
@@ -19,10 +19,18 @@ import { isTournamentReadOnly } from "@/lib/helpers/tournament-lock";
 import { getTournament } from "@/lib/helpers/tournament-page-data";
 import { tournamentMatchRepository } from "@/lib/repositories/tournamentMatchRepository";
 import { usersRepository } from "@/lib/repositories/usersRepository";
-import { getPlayerProfileIdFromCompanionUrl } from "@/lib/utils";
+import { getPlayerProfileIdFromCompanionUrl, toAbsoluteUrl } from "@/lib/utils";
 import { auth } from "@/server/auth";
 import { getTranslations } from "next-intl/server";
 import { notFound } from "next/navigation";
+
+function isSameMinute(a: Date | null, b: Date | null) {
+  return (
+    a !== null &&
+    b !== null &&
+    Math.floor(a.getTime() / 60_000) === Math.floor(b.getTime() / 60_000)
+  );
+}
 
 export default async function TournamentMatchPage({
   params,
@@ -57,11 +65,9 @@ export default async function TournamentMatchPage({
     ? await usersRepository.getUserStreamUrl(session.user.id)
     : null;
 
-  const myStream = session?.user?.id
-    ? streams.find((stream) => stream.streamerId === session.user.id)
-    : undefined;
-
-  const isMarkedByMe = myStream !== undefined;
+  const myStreams = session?.user?.id
+    ? streams.filter((stream) => stream.streamerId === session.user.id)
+    : [];
 
   const participants = match.TournamentMatchParticipant;
 
@@ -246,19 +252,31 @@ export default async function TournamentMatchPage({
                     {streams.map((stream) => {
                       const streamerName =
                         stream.streamer.name ?? t("stream.unknown_streamer");
-                      const streamUrl =
-                        stream.streamUrl ?? stream.streamer.streamUrl;
-                      const streamMeta = stream.streamType
-                        ? STREAM_TYPE_META[stream.streamType]
-                        : null;
-                      const StreamIcon = streamMeta?.icon;
+                      const streamUrl = toAbsoluteUrl(
+                        stream.streamer.streamUrl,
+                      );
+                      const vodUrl = toAbsoluteUrl(stream.vodUrl);
+                      const streamMeta = STREAM_TYPE_META[stream.streamType];
+                      const StreamIcon = streamMeta.icon;
+                      const isVod = stream.streamType === "VOD";
+                      const isPov = stream.streamType === "POV";
+                      const isLiveStream =
+                        !isVod &&
+                        (stream.scheduledStreamLive ||
+                          isSameMinute(
+                            stream.scheduledStartTime,
+                            match.matchDate,
+                          ));
+                      const canRemoveStream =
+                        !isReadOnly &&
+                        (isAdmin || stream.streamerId === session?.user?.id);
 
                       return (
                         <div
                           key={stream.id}
-                          className="flex items-center gap-2 font-medium"
+                          className="space-y-0.5"
                         >
-                          {StreamIcon && streamMeta ? (
+                          <div className="flex items-center gap-2 font-medium">
                             <span
                               title={t(streamMeta.labelKey)}
                               aria-label={t(streamMeta.labelKey)}
@@ -269,24 +287,57 @@ export default async function TournamentMatchPage({
                                 aria-hidden
                               />
                             </span>
-                          ) : (
-                            <span
-                              className="inline-block size-2.5 shrink-0 rounded-full bg-red-500"
-                              aria-hidden
-                            />
-                          )}
-                          {streamUrl ? (
-                            <a
-                              href={streamUrl}
-                              target="_blank"
-                              rel="noopener noreferrer"
-                              className="text-medieval-gold hover:underline"
-                            >
-                              {streamerName}
-                            </a>
-                          ) : (
-                            <span>{streamerName}</span>
-                          )}
+                            {!isVod &&
+                              (streamUrl ? (
+                                <a
+                                  href={streamUrl}
+                                  target="_blank"
+                                  rel="noopener noreferrer"
+                                  className="text-medieval-gold hover:underline"
+                                >
+                                  {streamerName}
+                                </a>
+                              ) : (
+                                <span>{streamerName}</span>
+                              ))}
+                            {vodUrl ? (
+                              <a
+                                href={vodUrl}
+                                target="_blank"
+                                rel="noopener noreferrer"
+                                className={
+                                  isVod
+                                    ? "text-medieval-gold hover:underline"
+                                    : "text-medieval-gold-muted text-xs underline-offset-2 hover:underline"
+                                }
+                              >
+                                {t("stream.vod_link")}
+                              </a>
+                            ) : (
+                              isVod && <span>{t("stream.vod_link")}</span>
+                            )}
+                            {canRemoveStream && (
+                              <MatchStreamRemoveButton streamId={stream.id} />
+                            )}
+                          </div>
+                          {!isVod &&
+                            !isPov &&
+                            (isLiveStream ||
+                              stream.scheduledStartTime !== null) && (
+                              <div className="text-medieval-gold-muted ml-6 text-xs">
+                                {isLiveStream ? (
+                                  <span>
+                                    {t("stream.live_match_indicator")}
+                                  </span>
+                                ) : (
+                                  stream.scheduledStartTime && (
+                                    <MatchDateLabel
+                                      date={stream.scheduledStartTime}
+                                    />
+                                  )
+                                )}
+                              </div>
+                            )}
                         </div>
                       );
                     })}
@@ -348,16 +399,15 @@ export default async function TournamentMatchPage({
             {canMarkStream && !isReadOnly && (
               <MatchStreamPanel
                 matchId={match.id}
-                streamUrl={myStream?.streamUrl ?? ownStreamUrl}
-                isMarkedByMe={isMarkedByMe}
-                myStreamType={myStream?.streamType ?? null}
-              />
-            )}
-
-            {isAdmin && !isReadOnly && (
-              <MatchAdminStreamPanel
-                matchId={match.id}
-                status={match.adminStreamStatus}
+                matchDate={match.matchDate}
+                hasStreamUrl={Boolean(ownStreamUrl)}
+                isParticipant={isParticipant}
+                myEntries={myStreams.map((stream) => ({
+                  id: stream.id,
+                  streamType: stream.streamType,
+                  scheduledStartTime: stream.scheduledStartTime,
+                  vodUrl: stream.vodUrl,
+                }))}
               />
             )}
 

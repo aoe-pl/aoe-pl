@@ -2,6 +2,7 @@
 
 import { Button } from "@/components/ui/button";
 import { Calendar24 } from "@/components/ui/calendar-24";
+import { ConfirmDialog } from "@/components/ui/confirm-dialog";
 import {
   Dialog,
   DialogContent,
@@ -11,6 +12,7 @@ import {
 } from "@/components/ui/dialog";
 import { api } from "@/trpc/react";
 import { format } from "date-fns";
+import { CalendarX } from "lucide-react";
 import { useTranslations } from "next-intl";
 import { useRouter } from "next/navigation";
 import { useState } from "react";
@@ -21,6 +23,7 @@ interface ScheduleMatchDialogProps {
   player1Name: string;
   player2Name: string;
   groupName?: string | null;
+  canClearDate?: boolean;
   onClose: () => void;
 }
 
@@ -31,6 +34,7 @@ export function ScheduleMatchDialog({
   player1Name,
   player2Name,
   groupName,
+  canClearDate = false,
   onClose,
 }: ScheduleMatchDialogProps) {
   const router = useRouter();
@@ -40,13 +44,23 @@ export function ScheduleMatchDialog({
     format(defaultDate, "HH:mm"),
   );
 
-  const { mutate, isPending } =
+  const { mutate, isPending: isScheduling } =
     api.tournaments.matches.scheduleMatch.useMutation({
       onSuccess: () => {
         router.refresh();
         onClose();
       },
     });
+
+  const { mutate: unschedule, isPending: isClearing } =
+    api.tournaments.matches.unscheduleMatch.useMutation({
+      onSuccess: () => {
+        router.refresh();
+        onClose();
+      },
+    });
+
+  const isPending = isScheduling || isClearing;
 
   // TODO For team games, show team names instead of player names. This requires some changes to the data fetching to include team info in the match rows.
   function handleSubmit() {
@@ -94,6 +108,25 @@ export function ScheduleMatchDialog({
           />
         </div>
         <DialogFooter>
+          {canClearDate && (
+            <ConfirmDialog
+              trigger={
+                <Button
+                  variant="wine"
+                  className="sm:mr-auto"
+                  disabled={isPending}
+                >
+                  <CalendarX />
+                  {t("schedule.clear_date_button")}
+                </Button>
+              }
+              title={t("schedule.clear_date_confirm_title")}
+              description={t("schedule.clear_date_confirm_description")}
+              cancelLabel={t("schedule.cancel_button")}
+              confirmLabel={t("schedule.clear_date_confirm_button")}
+              onConfirm={() => unschedule({ id: matchId })}
+            />
+          )}
           <Button
             variant="outline"
             onClick={onClose}
@@ -105,7 +138,7 @@ export function ScheduleMatchDialog({
             onClick={handleSubmit}
             disabled={isPending}
           >
-            {isPending ? t("schedule.saving") : t("schedule.confirm_button")}
+            {isScheduling ? t("schedule.saving") : t("schedule.confirm_button")}
           </Button>
         </DialogFooter>
       </DialogContent>

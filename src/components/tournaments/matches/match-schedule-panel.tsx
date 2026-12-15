@@ -2,11 +2,8 @@
 
 import { ScheduleMatchDialog } from "@/components/tournaments/calendar/schedule-match-dialog";
 import { Button } from "@/components/ui/button";
-import { ConfirmDialog } from "@/components/ui/confirm-dialog";
-import { api } from "@/trpc/react";
-import { CalendarPlus, CalendarX } from "lucide-react";
+import { CalendarPlus } from "lucide-react";
 import { useTranslations } from "next-intl";
-import { useRouter } from "next/navigation";
 import { useState } from "react";
 
 interface MatchSchedulePanelProps {
@@ -18,8 +15,8 @@ interface MatchSchedulePanelProps {
 }
 
 /**
- * Right-panel scheduling controls for a single match. Lets admins or the
- * match participants set/reschedule the match date and clear it again.
+ * Right-panel scheduling control for a single match. Lets admins or the match
+ * participants set or reschedule the match date.
  */
 export function MatchSchedulePanel({
   matchId,
@@ -28,15 +25,8 @@ export function MatchSchedulePanel({
   player2Name,
   groupName,
 }: MatchSchedulePanelProps) {
-  const router = useRouter();
   const t = useTranslations("tournament.calendar");
   const [dialogOpen, setDialogOpen] = useState(false);
-
-  const { mutate: unschedule, isPending } =
-    api.tournaments.matches.unscheduleMatch.useMutation({
-      onSuccess: () => router.refresh(),
-    });
-
   const isScheduled = matchDate !== null;
 
   return (
@@ -48,6 +38,7 @@ export function MatchSchedulePanel({
           player1Name={player1Name}
           player2Name={player2Name}
           groupName={groupName}
+          canClearDate={isScheduled}
           onClose={() => setDialogOpen(false)}
         />
       )}
@@ -61,27 +52,6 @@ export function MatchSchedulePanel({
         <CalendarPlus />
         {isScheduled ? t("schedule.reschedule") : t("schedule.set_date_button")}
       </Button>
-
-      {isScheduled && (
-        <ConfirmDialog
-          trigger={
-            <Button
-              size="lg"
-              variant="wine"
-              className="w-full"
-              disabled={isPending}
-            >
-              <CalendarX />
-              {t("schedule.clear_date_button")}
-            </Button>
-          }
-          title={t("schedule.clear_date_confirm_title")}
-          description={t("schedule.clear_date_confirm_description")}
-          cancelLabel={t("schedule.cancel_button")}
-          confirmLabel={t("schedule.clear_date_confirm_button")}
-          onConfirm={() => unschedule({ id: matchId })}
-        />
-      )}
     </div>
   );
 }

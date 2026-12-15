@@ -1,4 +1,3 @@
-import { ADMIN_MARKER_META } from "@/components/tournaments/matches/admin-stream-marker";
 import { STREAM_TYPE_META } from "@/components/tournaments/matches/stream-type-meta";
 import { isBrightColor } from "@/lib/utils";
 import { format } from "date-fns";
@@ -34,12 +33,7 @@ export function MatchTile({
   // The server renders in its own timezone; wait for the client so the time
   // matches the viewer's timezone instead of flashing between values.
   const mounted = useIsMounted();
-  const {
-    isStreamed = false,
-    streamTypes = [],
-    isVerified = false,
-    adminStreamStatus = null,
-  } = match;
+  const { isStreamed = false, streamTypes = [], isVerified = false } = match;
   const textColor = isBrightColor(group.color) ? "#000000" : "#ffffff";
 
   const sharedStyle = {
@@ -47,17 +41,10 @@ export function MatchTile({
     borderColor: group.color + "66",
   };
 
-  const adminMarker = adminStreamStatus
-    ? ADMIN_MARKER_META[adminStreamStatus]
-    : null;
-  const AdminMarkerIcon = adminMarker?.icon;
-
   const isCompleted =
     match.status === CalendarMatchStatus.Completed && !isVerified;
-  const showAdminMarkerIcon = !!adminMarker && !!AdminMarkerIcon;
 
-  const hasFooter =
-    isStreamed || showAdminMarkerIcon || isVerified || isCompleted;
+  const hasFooter = isStreamed || isVerified || isCompleted;
 
   return (
     <Link
@@ -128,22 +115,6 @@ export function MatchTile({
                     isVerified ? "text-green-500" : "text-orange-500"
                   }`}
                   strokeWidth={4}
-                  aria-hidden
-                />
-              </span>
-            )}
-          </span>
-
-          {/* Admin coverage marker: always centered */}
-          <span className="absolute top-1/2 left-1/2 flex h-5 w-5 -translate-x-1/2 -translate-y-1/2 items-center justify-center">
-            {showAdminMarkerIcon && adminMarker && AdminMarkerIcon && (
-              <span
-                className="flex h-5 w-5 items-center justify-center rounded-full bg-black/50"
-                title={tMatches(adminMarker.labelKey)}
-                aria-label={tMatches(adminMarker.labelKey)}
-              >
-                <AdminMarkerIcon
-                  className={`h-4 w-4 ${adminMarker.className}`}
                   aria-hidden
                 />
               </span>

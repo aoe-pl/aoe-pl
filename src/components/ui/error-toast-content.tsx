@@ -16,8 +16,7 @@ export function ErrorToast({
   return (
     <div className="z-[10000] flex max-w-xs flex-col gap-2 p-2">
       <div className="text-accent text-sm">
-        {customTitle ??
-          "Something went wrong, please copy the error message and contact devs"}
+        {customTitle ?? "Something went wrong. Please try again."}
       </div>
       <div className="bg-muted text-destructive border-destructive/30 max-h-40 overflow-auto rounded border px-2 py-1 font-mono text-xs">
         <pre className="break-all whitespace-pre-wrap">{message}</pre>

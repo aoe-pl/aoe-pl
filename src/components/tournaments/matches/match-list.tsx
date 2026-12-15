@@ -1,6 +1,5 @@
 "use client";
 
-import { ADMIN_MARKER_META } from "@/components/tournaments/matches/admin-stream-marker";
 import { MatchStatusIcon } from "@/components/tournaments/matches/match-status-icon";
 import { STREAM_TYPE_META } from "@/components/tournaments/matches/stream-type-meta";
 import { Badge } from "@/components/ui/badge";
@@ -18,7 +17,7 @@ import {
   TooltipTrigger,
 } from "@/components/ui/tooltip";
 import { isBrightColor } from "@/lib/utils";
-import type { AdminStreamStatus, StreamType } from "@prisma/client";
+import type { StreamType } from "@prisma/client";
 import { format } from "date-fns";
 import { Tv } from "lucide-react";
 import { useTranslations } from "next-intl";
@@ -30,7 +29,6 @@ export interface MatchListRow {
   matchNumber: number;
   matchDate: Date | null;
   status: "PENDING" | "SCHEDULED" | "COMPLETED" | "ADMIN_APPROVED";
-  adminStreamStatus: AdminStreamStatus | null;
   group: { id: string; name: string; color: string | null } | null;
   TournamentMatchParticipant: {
     participant: {
@@ -50,7 +48,6 @@ export interface MatchListRow {
 
 type SortKey = "date-asc" | "date-desc" | "group" | "player";
 type StatusFilter = "ALL" | MatchListRow["status"];
-type MarkerFilter = "ALL" | "NONE" | AdminStreamStatus;
 
 const STATUS_LABEL_KEYS = {
   PENDING: "status.pending",
@@ -66,18 +63,9 @@ const STATUS_FILTERS = [
   "ADMIN_APPROVED",
 ] as const;
 
-const MARKER_FILTERS: { value: MarkerFilter; labelKey: string }[] = [
-  { value: "ALL", labelKey: "filters.all_markers" },
-  { value: "NONE", labelKey: "filters.no_marker" },
-  ...Object.entries(ADMIN_MARKER_META).map(([value, marker]) => ({
-    value: value as AdminStreamStatus,
-    labelKey: marker.labelKey,
-  })),
-];
-
 /** Shared desktop column layout for the header and every row. */
 const ROW_GRID =
-  "sm:grid sm:grid-cols-[minmax(0,1fr)_minmax(7rem,14rem)_4rem_4rem_4rem_9.5rem] sm:items-center sm:gap-3";
+  "sm:grid sm:grid-cols-[minmax(0,1fr)_minmax(7rem,14rem)_4rem_4rem_9.5rem] sm:items-center sm:gap-3";
 
 function getSlotName(
   p: MatchListRow["TournamentMatchParticipant"][number],
@@ -91,37 +79,20 @@ function getSlotName(
 interface MatchListProps {
   matches: MatchListRow[];
   matchUrlBase: string;
-  /** Admin markers and their filter are only rendered for admins. */
-  showAdminMarker: boolean;
 }
 
-export function MatchList({
-  matches,
-  matchUrlBase,
-  showAdminMarker,
-}: MatchListProps) {
+export function MatchList({ matches, matchUrlBase }: MatchListProps) {
   const t = useTranslations("tournament.matches");
 
   const [search, setSearch] = useState("");
   const [sort, setSort] = useState<SortKey>("date-asc");
   const [statusFilter, setStatusFilter] = useState<StatusFilter>("ALL");
-  const [markerFilter, setMarkerFilter] = useState<MarkerFilter>("ALL");
 
   const filtered = useMemo(() => {
     const q = search.trim().toLowerCase();
 
     let rows = matches.filter((m) => {
       if (statusFilter !== "ALL" && m.status !== statusFilter) return false;
-
-      if (showAdminMarker && markerFilter !== "ALL") {
-        if (
-          markerFilter === "NONE"
-            ? m.adminStreamStatus !== null
-            : m.adminStreamStatus !== markerFilter
-        ) {
-          return false;
-        }
-      }
 
       if (!q) return true;
       const p1 = m.TournamentMatchParticipant[0];
@@ -154,7 +125,7 @@ export function MatchList({
     });
 
     return rows;
-  }, [matches, search, sort, statusFilter, markerFilter, showAdminMarker]);
+  }, [matches, search, sort, statusFilter]);
 
   return (
     <div className="space-y-4">
@@ -186,27 +157,6 @@ export function MatchList({
           </SelectContent>
         </Select>
 
-        {showAdminMarker && (
-          <Select
-            value={markerFilter}
-            onValueChange={(v) => setMarkerFilter(v as MarkerFilter)}
-          >
-            <SelectTrigger className="sm:w-48">
-              <SelectValue />
-            </SelectTrigger>
-            <SelectContent>
-              {MARKER_FILTERS.map((option) => (
-                <SelectItem
-                  key={option.value}
-                  value={option.value}
-                >
-                  {t(option.labelKey)}
-                </SelectItem>
-              ))}
-            </SelectContent>
-          </Select>
-        )}
-
         <Select
           value={sort}
           onValueChange={(v) => setSort(v as SortKey)}
@@ -233,7 +183,6 @@ export function MatchList({
             <span>{t("columns.players")}</span>
             <span>{t("columns.group")}</span>
             <span className="text-center">{t("columns.status")}</span>
-            <span className="text-center">{t("columns.marker")}</span>
             <span className="text-center">{t("columns.stream")}</span>
             <span className="text-right">{t("columns.date")}</span>
           </div>
@@ -247,11 +196,6 @@ export function MatchList({
             const labelColor = isBrightColor(match.group?.color ?? "")
               ? "#000"
               : "#fff";
-
-            const adminMarker = match.adminStreamStatus
-              ? ADMIN_MARKER_META[match.adminStreamStatus]
-              : null;
-            const AdminMarkerIcon = adminMarker?.icon;
 
             const activeStreams = match.TournamentMatchStream.filter(
               (stream) => stream.status !== "CANCELLED",
@@ -300,25 +244,6 @@ export function MatchList({
 
                 <span className="flex items-center justify-center">
                   <MatchStatusIcon status={match.status} />
-                </span>
-
-                <span className="flex items-center justify-center">
-                  {showAdminMarker && adminMarker && AdminMarkerIcon && (
-                    <Tooltip>
-                      <TooltipTrigger asChild>
-                        <span className="flex cursor-default items-center">
-                          <AdminMarkerIcon
-                            className={`size-4 ${adminMarker.className}`}
-                            aria-hidden
-                          />
-                          <span className="sr-only">
-                            {t(adminMarker.labelKey)}
-                          </span>
-                        </span>
-                      </TooltipTrigger>
-                      <TooltipContent>{t(adminMarker.labelKey)}</TooltipContent>
-                    </Tooltip>
-                  )}
                 </span>
 
                 <span className="flex items-center justify-center gap-1">
